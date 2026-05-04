@@ -2,744 +2,784 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SpeakEasy - 英语学习助手 (9000+词 含例句)</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>英语学习</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        :root { --primary: #6366F1; --primary-light: #818CF8; --secondary: #10B981; --accent: #F59E0B; --bg: #0F172A; --bg-light: #1E293B; --bg-lighter: #334155; --text: #F8FAFC; --text-secondary: #94A3B8; --success: #22C55E; --error: #EF4444; --card-bg: #1E293B; --border: #334155; }
-        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-        .header { background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg) 100%); border-bottom: 1px solid var(--border); padding: 1rem 2rem; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); }
-        .header-content { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-        .logo { display: flex; align-items: center; gap: 0.75rem; }
-        .logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
-        .logo-text { font-family: 'Poppins', sans-serif; font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .nav { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-        .nav-btn { padding: 0.5rem 1rem; border: none; background: var(--bg-lighter); color: var(--text-secondary); border-radius: 8px; cursor: pointer; transition: all 0.3s; font-size: 0.875rem; }
-        .nav-btn:hover, .nav-btn.active { background: var(--primary); color: var(--text); }
-        .user-stats { display: flex; gap: 1rem; align-items: center; }
-        .stat-item { text-align: center; }
-        .stat-value { font-family: 'Poppins', sans-serif; font-size: 1.25rem; font-weight: 600; color: var(--secondary); }
-        .stat-label { font-size: 0.75rem; color: var(--text-secondary); }
-        .main-container { display: flex; max-width: 1400px; margin: 0 auto; min-height: calc(100vh - 80px); }
-        .sidebar { width: 280px; background: var(--bg-light); border-right: 1px solid var(--border); padding: 1rem; overflow-y: auto; max-height: calc(100vh - 80px); }
-        .search-box { position: relative; margin-bottom: 1rem; }
-        .search-box input { width: 100%; padding: 0.75rem 1rem 0.75rem 2.5rem; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-size: 0.875rem; }
-        .search-box input:focus { outline: none; border-color: var(--primary); }
-        .search-icon { position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--text-secondary); }
-        .category-list { list-style: none; }
-        .category-item { padding: 0.75rem 1rem; border-radius: 10px; cursor: pointer; transition: all 0.3s; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem; }
-        .category-item:hover { background: var(--bg-lighter); }
-        .category-item.active { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); }
-        .category-name { display: flex; align-items: center; gap: 0.5rem; }
-        .category-icon { font-size: 1.25rem; }
-        .category-count { background: var(--bg); padding: 0.25rem 0.5rem; border-radius: 6px; font-size: 0.75rem; color: var(--text-secondary); }
-        .content { flex: 1; padding: 1.5rem; overflow-y: auto; }
-        .section-title { font-family: 'Poppins', sans-serif; font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; }
-        .words-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
-        .word-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; transition: all 0.3s; cursor: pointer; }
-        .word-card:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
-        .word-card.learned { border-color: var(--success); }
-        .word-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
-        .word-main { flex: 1; }
-        .word-english { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 600; margin-bottom: 0.25rem; }
-        .word-phonetic { font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.25rem; }
-        .word-chinese { font-size: 0.875rem; color: var(--primary-light); margin-bottom: 0.5rem; }
-        .word-actions { display: flex; gap: 0.25rem; }
-        .action-btn { width: 32px; height: 32px; border: none; background: var(--bg); border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s; color: var(--text-secondary); font-size: 0.875rem; }
-        .action-btn:hover { background: var(--primary); color: var(--text); }
-        .examples-section { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }
-        .example-item { background: var(--bg); padding: 0.5rem; border-radius: 6px; margin-bottom: 0.5rem; }
-        .example-en { font-size: 0.8rem; color: var(--text); margin-bottom: 0.25rem; cursor: pointer; display: flex; align-items: center; gap: 0.25rem; }
-        .example-en:hover { color: var(--primary-light); }
-        .example-cn { font-size: 0.75rem; color: var(--text-secondary); }
-        .example-context { font-size: 0.65rem; color: var(--accent); margin-top: 0.25rem; font-style: italic; }
-        .progress-section { background: var(--card-bg); border-radius: 12px; padding: 1rem; margin-bottom: 1rem; }
-        .progress-header { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
-        .progress-bar { height: 8px; background: var(--bg); border-radius: 4px; overflow: hidden; }
-        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%); transition: width 0.5s; }
-        .empty-state { text-align: center; padding: 3rem; color: var(--text-secondary); }
-        .empty-state-icon { font-size: 3rem; margin-bottom: 1rem; }
-        .toast { position: fixed; bottom: 1rem; right: 1rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem 1rem; transform: translateX(120%); transition: transform 0.3s; z-index: 1001; }
-        .toast.show { transform: translateX(0); }
-        .quiz-section { background: var(--card-bg); border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
-        .quiz-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-top: 1rem; }
-        .quiz-option { padding: 0.75rem; background: var(--bg); border: 2px solid var(--border); border-radius: 8px; cursor: pointer; text-align: center; transition: all 0.3s; }
-        .quiz-option:hover { border-color: var(--primary); }
-        .quiz-option.correct { border-color: var(--success); background: rgba(34,197,94,0.2); }
-        .quiz-option.wrong { border-color: var(--error); background: rgba(239,68,68,0.2); }
-        .control-btn { padding: 0.5rem 1rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 500; transition: all 0.3s; background: var(--primary); color: var(--text); }
-        .control-btn:hover { transform: translateY(-2px); }
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
-        .stat-card { background: var(--card-bg); border-radius: 12px; padding: 1rem; text-align: center; }
-        .stat-card-value { font-family: 'Poppins', sans-serif; font-size: 1.5rem; font-weight: 600; color: var(--secondary); }
-        .stat-card-label { font-size: 0.75rem; color: var(--text-secondary); }
-        .difficulty-badge { display: inline-block; padding: 0.125rem 0.375rem; border-radius: 4px; font-size: 0.625rem; margin-left: 0.5rem; }
-        .difficulty-1 { background: rgba(34,197,94,0.2); color: var(--success); }
-        .difficulty-2 { background: rgba(245,158,11,0.2); color: var(--accent); }
-        .difficulty-3 { background: rgba(239,68,68,0.2); color: var(--error); }
-        select { cursor: pointer; }
-        @media (max-width: 768px) { 
-            * { -webkit-tap-highlight-color: transparent; }
-            html, body { overflow-x: hidden; }
-            .header { padding: 0.5rem; }
-            .header-content { flex-wrap: nowrap; justify-content: space-between; }
-            .logo-text { font-size: 1rem !important; display: none; }
-            .logo-icon { width: 32px; height: 32px; font-size: 1rem; }
-            .main-container { display: block; margin-bottom: 60px; }
-            .sidebar { 
-                display: none; 
-                position: fixed; 
-                top: 60px; 
-                left: 0; 
-                right: 0; 
-                bottom: 60px; 
-                width: 100%; 
-                max-height: none; 
-                z-index: 300;
-                background: var(--bg-light);
-                overflow-y: auto;
-                padding: 1rem;
-                border-right: none;
-                border-bottom: none;
-            }
-            .sidebar.show { display: block; }
-            .sidebar .category-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-            .sidebar .category-item { flex: 1 1 auto; min-width: 120px; text-align: center; }
-            .search-box input { padding: 0.5rem 0.75rem 0.5rem 2rem; font-size: 0.875rem; }
-            .words-grid { grid-template-columns: 1fr; gap: 0.5rem; }
-            .content { padding: 0.75rem; }
-            .nav { 
-                position: fixed; 
-                bottom: 0; 
-                left: 0; 
-                right: 0; 
-                background: var(--bg-light); 
-                padding: 0.5rem !important; 
-                justify-content: space-around; 
-                z-index: 200; 
-                border-top: 1px solid var(--border);
-                display: flex !important;
-            }
-            .nav-btn { 
-                flex: 1; 
-                text-align: center; 
-                padding: 0.6rem 0.25rem; 
-                font-size: 0.7rem; 
-                min-width: 0;
-            }
-            .word-card { padding: 0.6rem; border-radius: 8px; }
-            .word-english { font-size: 1rem; }
-            .word-phonetic { font-size: 0.7rem; }
-            .word-chinese { font-size: 0.8rem; margin-bottom: 0.25rem; }
-            .word-actions { gap: 0.25rem; }
-            .action-btn { width: 36px; height: 36px; font-size: 0.8rem; flex-shrink: 0; }
-            .examples-section { display: none; }
-            .word-card.learned .examples-section { display: none; }
-            .word-card[data-expanded="true"] .examples-section { display: block; }
-            .quiz-section { margin: 0.5rem; padding: 1rem; border-radius: 8px; }
-            .quiz-options { gap: 0.5rem; }
-            .quiz-option { padding: 0.8rem; font-size: 0.9rem; min-height: 56px; }
-            .quiz-option.correct { border-width: 3px; }
-            .quiz-option.wrong { border-width: 3px; }
-            .section-title { font-size: 1.1rem; margin-bottom: 0.75rem; }
-            .control-btn { padding: 0.7rem 1rem; min-height: 44px; font-size: 0.9rem; border-radius: 8px; }
-            .user-stats { display: none !important; }
-            .mobile-menu-btn { 
-                display: flex !important; 
-                align-items: center; 
-                padding: 0.4rem 0.75rem; 
-                font-size: 0.8rem;
-            }
-            .pagination { flex-wrap: wrap; gap: 0.5rem; }
-            .pagination .control-btn { padding: 0.5rem 0.75rem; font-size: 0.8rem; }
-            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
-            .stat-card { padding: 0.75rem; }
-            .stat-card-value { font-size: 1.25rem; }
-            .stat-card-label { font-size: 0.65rem; }
-            .toast { left: 1rem; right: 1rem; bottom: 5rem; }
-            .progress-section { padding: 0.75rem; margin-bottom: 0.75rem; }
-            .empty-state { padding: 2rem 1rem; }
-            .empty-state-icon { font-size: 2rem; }
-            .difficulty-badge { display: none; }
-            select { font-size: 0.9rem; padding: 0.5rem; }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root {
+            --primary: #4F46E5;
+            --primary-light: #818CF8;
+            --secondary: #10B981;
+            --bg: #0F172A;
+            --bg-light: #1E293B;
+            --card-bg: #1E293B;
+            --text: #F8FAFC;
+            --text-sec: #94A3B8;
+            --success: #22C55E;
+            --error: #EF4444;
+            --border: #334155;
         }
-        @media (min-width: 769px) { .mobile-menu-btn, .sidebar-toggle { display: none; } }
-        .sidebar-toggle { position: fixed; top: 1rem; right: 1rem; z-index: 150; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding-bottom: 70px;
+        }
+
+        /* 顶部搜索 */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg);
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .search-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            font-size: 16px;
+        }
+        .search-input::placeholder { color: var(--text-sec); }
+        .search-input:focus { outline: none; border-color: var(--primary); }
+
+        /* 分类标签 */
+        .tags-wrap {
+            padding: 12px 16px;
+            overflow-x: auto;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg);
+        }
+        .tags {
+            display: flex;
+            gap: 8px;
+            white-space: nowrap;
+        }
+        .tag {
+            padding: 8px 16px;
+            background: var(--bg-light);
+            border-radius: 20px;
+            font-size: 14px;
+            color: var(--text-sec);
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+        .tag.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* 进度条 */
+        .progress-wrap {
+            padding: 12px 16px;
+            background: var(--bg-light);
+            border-bottom: 1px solid var(--border);
+        }
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--text-sec);
+            margin-bottom: 8px;
+        }
+        .progress-bar {
+            height: 6px;
+            background: var(--bg);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+            transition: width 0.3s;
+        }
+
+        /* 单词卡片 */
+        .word-list {
+            padding: 12px;
+        }
+        .word-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border);
+        }
+        .word-card.learned { border-color: var(--success); }
+        .word-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .word-main { flex: 1; }
+        .word-en {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .word-phonetic {
+            font-size: 13px;
+            color: var(--text-sec);
+            margin-bottom: 4px;
+        }
+        .word-cn {
+            font-size: 15px;
+            color: var(--primary-light);
+        }
+        .word-actions {
+            display: flex;
+            gap: 6px;
+        }
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: var(--bg);
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 分页 */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+        }
+        .page-btn {
+            padding: 10px 20px;
+            background: var(--primary);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .page-btn:disabled { opacity: 0.4; }
+        .page-info { font-size: 14px; color: var(--text-sec); }
+
+        /* 底部导航 */
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            background: var(--bg-light);
+            border-top: 1px solid var(--border);
+            padding: 8px 0 20px;
+            z-index: 200;
+        }
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            font-size: 12px;
+            color: var(--text-sec);
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .nav-item.active { color: var(--primary); }
+        .nav-icon { font-size: 22px; margin-bottom: 2px; }
+
+        /* 测试页 */
+        .quiz-card {
+            background: var(--card-bg);
+            margin: 16px;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+        }
+        .quiz-word {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            cursor: pointer;
+        }
+        .quiz-opts {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .quiz-opt {
+            padding: 16px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 16px;
+        }
+        .quiz-opt.correct { border-color: var(--success); background: rgba(34,197,94,0.2); }
+        .quiz-opt.wrong { border-color: var(--error); background: rgba(239,68,68,0.2); }
+
+        /* 测试设置 */
+        .quiz-setup {
+            padding: 16px;
+        }
+        .quiz-setup label {
+            display: block;
+            font-size: 14px;
+            color: var(--text-sec);
+            margin-bottom: 8px;
+        }
+        .quiz-setup select {
+            width: 100%;
+            padding: 14px;
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+        .start-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ��果页 */
+        .result {
+            text-align: center;
+            padding: 40px 16px;
+        }
+        .result-score {
+            font-size: 64px;
+            font-weight: 700;
+            color: var(--success);
+        }
+        .result-text { font-size: 18px; color: var(--text-sec); margin: 16px; }
+        .result-btns { display: flex; gap: 12px; margin-top: 24px; }
+        .result-btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .result-btn.primary { background: var(--primary); color: white; }
+        .result-btn.secondary { background: var(--bg-light); color: var(--text-sec); }
+
+        /* 统计 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 16px;
+        }
+        .stat-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .stat-val { font-size: 28px; font-weight: 600; color: var(--primary-light); }
+        .stat-label { font-size: 13px; color: var(--text-sec); margin-top: 4px; }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--card-bg);
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .toast.show { opacity: 1; }
     </style>
 </head>
 <body>
-    <header class="header">
-        <div class="header-content">
-            <div class="logo"><div class="logo-icon">🎓</div><span class="logo-text">英语</span></div>
-            <button class="control-btn mobile-menu-btn" onclick="toggleSidebar()">☰ 分类</button>
-            <nav class="nav">
-                <button class="nav-btn active" data-view="learn">学习</button>
-                <button class="nav-btn" data-view="review">复习</button>
-                <button class="nav-btn" data-view="quiz">测试</button>
-                <button class="nav-btn" data-view="stats">统计</button>
-            </nav>
-        </div>
-    </header>
-    <div class="main-container">
-        <aside class="sidebar">
-            <div class="search-box"><span class="search-icon">🔍</span><input type="text" id="searchInput" placeholder="搜索单词或中文..."></div>
-            <ul class="category-list" id="categoryList"></ul>
-        </aside>
-        <main class="content" id="mainContent"></main>
+    <div class="top-bar">
+        <input type="text" class="search-input" id="searchInput" placeholder="搜索单词...">
     </div>
-    <div class="toast" id="toast"><span id="toastMessage"></span></div>
+    
+    <div class="tags-wrap">
+        <div class="tags" id="tags"></div>
+    </div>
+    
+    <div class="progress-wrap">
+        <div class="progress-info">
+            <span id="progressText">学习进度 0/0</span>
+            <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+    </div>
+    
+    <div id="content"></div>
+    
+    <div class="nav-bar">
+        <button class="nav-item active" data-view="learn">
+            <div class="nav-icon">📚</div>
+            <div>学习</div>
+        </button>
+        <button class="nav-item" data-view="quiz">
+            <div class="nav-icon">🎮</div>
+            <div>测试</div>
+        </button>
+        <button class="nav-item" data-view="stats">
+            <div class="nav-icon">📊</div>
+            <div>统计</div>
+        </button>
+    </div>
+    
+    <div class="toast" id="toast"></div>
 
     <script src="words_complete.js"></script>
     <script>
-        // 带例句的基础词汇 - 优先使用
-        const exampleDatabase = {
-            greetings: {
-                name: "基础问候", icon: "👋", words: [
-                    { word: "Hello", phonetic: "/həˈloʊ/", chinese: "你好", difficulty: 1, examples: [{ en: "Hello, how are you today?", cn: "你好，你今天好吗？", context: "日常见面问候" }, { en: "Hello, my name is John.", cn: "你好，我叫约翰。", context: "自我介绍" }] },
-                    { word: "Goodbye", phonetic: "/ɡʊdˈbaɪ/", chinese: "再见", difficulty: 1, examples: [{ en: "Goodbye, see you tomorrow!", cn: "再见，明天见！", context: "分别时告别" }, { en: "She waved goodbye to her friends.", cn: "她向朋友们挥手告别。", context: "离开场景" }] },
-                    { word: "Please", phonetic: "/pliːz/", chinese: "请", difficulty: 1, examples: [{ en: "Please pass me the salt.", cn: "请把盐递给我。", context: "餐桌请求" }, { en: "Could you please help me?", cn: "你能帮帮我吗？", context: "礼貌请求帮助" }] },
-                    { word: "Thank you", phonetic: "/θæŋk juː/", chinese: "谢谢", difficulty: 1, examples: [{ en: "Thank you for your help.", cn: "谢谢你的帮助。", context: "表达感谢" }, { en: "Thank you very much!", cn: "非常感谢！", context: "强调感谢" }] },
-                    { word: "Sorry", phonetic: "/ˈsɒri/", chinese: "对不起", difficulty: 1, examples: [{ en: "I'm sorry for being late.", cn: "对不起，我迟到了。", context: "道歉" }, { en: "Sorry, I didn't mean to hurt you.", cn: "对不起，我不是故意伤害你的。", context: "表达歉意" }] },
-                    { word: "Good morning", phonetic: "/ɡʊd ˈmɔːrnɪŋ/", chinese: "早上好", difficulty: 1, examples: [{ en: "Good morning, class!", cn: "同学们早上好！", context: "早晨问候" }, { en: "Good morning, did you sleep well?", cn: "早上好，你睡得好吗？", context: "关心问候" }] },
-                    { word: "Good night", phonetic: "/ɡʊd naɪt/", chinese: "晚安", difficulty: 1, examples: [{ en: "Good night, sweet dreams!", cn: "晚安，做个好梦！", context: "睡前告别" }, { en: "She said good night to her children.", cn: "她向孩子们道晚安。", context: "家庭场景" }] },
-                    { word: "How are you", phonetic: "/haʊ ɑːr juː/", chinese: "你好吗", difficulty: 1, examples: [{ en: "How are you doing today?", cn: "你今天怎么样？", context: "日常关心" }, { en: "How are you? I haven't seen you in a while.", cn: "你好吗？我有一阵子没见你了。", context: "久别重逢" }] },
-                    { word: "Welcome", phonetic: "/ˈwelkəm/", chinese: "欢迎", difficulty: 1, examples: [{ en: "Welcome to our school!", cn: "欢迎来到我们学校！", context: "欢迎新人" }, { en: "You're welcome.", cn: "不客气。", context: "回应感谢" }] },
-                    { word: "Nice to meet you", phonetic: "/naɪs tuː miːt juː/", chinese: "很高兴认识你", difficulty: 1, examples: [{ en: "Nice to meet you, I'm Tom.", cn: "很高兴认识你，我是汤姆。", context: "初次见面" }, { en: "It's nice to meet you too.", cn: "我也很高兴认识你。", context: "回应介绍" }] }
-                ]
-            },
-            basic_verbs: {
-                name: "基础动词", icon: "🏃", words: [
-                    { word: "Run", phonetic: "/rʌn/", chinese: "跑", difficulty: 1, examples: [{ en: "I run every morning.", cn: "我每天早上跑步。", context: "锻炼习惯" }, { en: "She runs faster than me.", cn: "她跑得比我快。", context: "比较能力" }] },
-                    { word: "Eat", phonetic: "/iːt/", chinese: "吃", difficulty: 1, examples: [{ en: "Let's eat lunch together.", cn: "我们一起吃午饭吧。", context: "邀请用餐" }, { en: "I eat breakfast at 7 AM.", cn: "我早上7点吃早饭。", context: "日常作息" }] },
-                    { word: "Drink", phonetic: "/drɪŋk/", chinese: "喝", difficulty: 1, examples: [{ en: "Would you like to drink something?", cn: "你想喝点什么吗？", context: "招待客人" }, { en: "I drink tea every afternoon.", cn: "我每天下午喝茶。", context: "日常习惯" }] },
-                    { word: "Read", phonetic: "/riːd/", chinese: "读", difficulty: 1, examples: [{ en: "I like to read books before bed.", cn: "我喜欢睡前看书。", context: "睡前习惯" }, { en: "She reads the newspaper daily.", cn: "她每天读报纸。", context: "日常习惯" }] },
-                    { word: "Write", phonetic: "/raɪt/", chinese: "写", difficulty: 1, examples: [{ en: "Please write your name here.", cn: "请在这里写下你的名字。", context: "填写表格" }, { en: "I write emails every day.", cn: "我每天写邮件。", context: "工作场景" }] },
-                    { word: "Sleep", phonetic: "/sliːp/", chinese: "睡觉", difficulty: 1, examples: [{ en: "I need to sleep early tonight.", cn: "我今晚需要早睡。", context: "计划安排" }, { en: "The baby is sleeping now.", cn: "宝宝现在在睡觉。", context: "家庭场景" }] },
-                    { word: "Walk", phonetic: "/wɔːk/", chinese: "走", difficulty: 1, examples: [{ en: "I walk to school every day.", cn: "我每天走路去学校。", context: "通勤方式" }, { en: "Let's go for a walk.", cn: "我们去散步吧。", context: "休闲邀请" }] },
-                    { word: "Talk", phonetic: "/tɔːk/", chinese: "说话", difficulty: 1, examples: [{ en: "Can I talk to you for a minute?", cn: "我能和你说几句话吗？", context: "请求交谈" }, { en: "They are talking about the movie.", cn: "他们在谈论电影。", context: "聊天场景" }] },
-                    { word: "Listen", phonetic: "/ˈlɪsn/", chinese: "听", difficulty: 1, examples: [{ en: "Please listen to me carefully.", cn: "请仔细听我说。", context: "请求注意" }, { en: "I like to listen to music.", cn: "我喜欢听音乐。", context: "娱乐偏好" }] },
-                    { word: "Speak", phonetic: "/spiːk/", chinese: "讲/说", difficulty: 1, examples: [{ en: "Can you speak English?", cn: "你会说英语吗？", context: "语言能力询问" }, { en: "She speaks very clearly.", cn: "她说得很清楚。", context: "能力描述" }] },
-                    { word: "Look", phonetic: "/lʊk/", chinese: "看", difficulty: 1, examples: [{ en: "Look at the beautiful sky!", cn: "看美丽的天空！", context: "分享美景" }, { en: "She looks happy today.", cn: "她今天看起来很开心。", context: "观察他人" }] },
-                    { word: "See", phonetic: "/siː/", chinese: "看见", difficulty: 1, examples: [{ en: "I can see the mountains from here.", cn: "从这里我能看到山。", context: "视觉描述" }, { en: "See you later!", cn: "回头见！", context: "告别场景" }] },
-                    { word: "Think", phonetic: "/θɪŋk/", chinese: "想/认为", difficulty: 1, examples: [{ en: "I think you are right.", cn: "我认为你是对的。", context: "表达观点" }, { en: "Let me think about it.", cn: "让我想想。", context: "思考场景" }] },
-                    { word: "Know", phonetic: "/noʊ/", chinese: "知道", difficulty: 1, examples: [{ en: "I know the answer.", cn: "我知道答案。", context: "课堂回答" }, { en: "Do you know him?", cn: "你认识他吗？", context: "询问关系" }] },
-                    { word: "Want", phonetic: "/wɒnt/", chinese: "想要", difficulty: 1, examples: [{ en: "I want to learn English.", cn: "我想学英语。", context: "表达愿望" }, { en: "What do you want to eat?", cn: "你想吃什么？", context: "询问需求" }] },
-                    { word: "Need", phonetic: "/niːd/", chinese: "需要", difficulty: 1, examples: [{ en: "I need your help.", cn: "我需要你的帮助。", context: "请求帮助" }, { en: "We need more time.", cn: "我们需要更多时间。", context: "工作场景" }] },
-                    { word: "Give", phonetic: "/ɡɪv/", chinese: "给", difficulty: 1, examples: [{ en: "Please give me a hand.", cn: "请帮帮我。", context: "请求帮助" }, { en: "She gave me a gift.", cn: "她给了我一个礼物。", context: "收到礼物" }] },
-                    { word: "Take", phonetic: "/teɪk/", chinese: "拿/取", difficulty: 1, examples: [{ en: "Take this book with you.", cn: "带上这本书。", context: "提醒携带" }, { en: "I take the bus to work.", cn: "我坐公交车去上班。", context: "通勤方式" }] },
-                    { word: "Make", phonetic: "/meɪk/", chinese: "制作", difficulty: 1, examples: [{ en: "She makes great cookies.", cn: "她做的饼干很棒。", context: "烹饪赞美" }, { en: "Let's make a plan.", cn: "我们制定一个计划吧。", context: "工作场景" }] },
-                    { word: "Play", phonetic: "/pleɪ/", chinese: "玩", difficulty: 1, examples: [{ en: "The children are playing in the park.", cn: "孩子们在公园里玩。", context: "休闲场景" }, { en: "She plays the piano very well.", cn: "她钢琴弹得很好。", context: "才艺描述" }] }
-                ]
-            },
-            family: {
-                name: "家庭成员", icon: "👨‍👩‍👧‍👦", words: [
-                    { word: "Mother", phonetic: "/ˈmʌðər/", chinese: "母亲/妈妈", difficulty: 1, examples: [{ en: "My mother cooks dinner every day.", cn: "我妈妈每天做晚饭。", context: "家庭生活" }, { en: "I love my mother very much.", cn: "我非常爱我的母亲。", context: "情感表达" }] },
-                    { word: "Father", phonetic: "/ˈfɑːðər/", chinese: "父亲/爸爸", difficulty: 1, examples: [{ en: "My father works in an office.", cn: "我父亲在办公室工作。", context: "职业描述" }, { en: "Father taught me how to ride a bike.", cn: "父亲教我骑自行车。", context: "童年回忆" }] },
-                    { word: "Brother", phonetic: "/ˈbrʌðər/", chinese: "兄弟/哥哥/弟弟", difficulty: 1, examples: [{ en: "I have an older brother.", cn: "我有一个哥哥。", context: "家庭介绍" }, { en: "My brother likes playing football.", cn: "我哥哥喜欢踢足球。", context: "兴趣爱好" }] },
-                    { word: "Sister", phonetic: "/ˈsɪstər/", chinese: "姐妹/姐姐/妹妹", difficulty: 1, examples: [{ en: "My sister is a teacher.", cn: "我姐姐是老师。", context: "职业介绍" }, { en: "I share a room with my sister.", cn: "我和妹妹共用一个房间。", context: "生活描述" }] },
-                    { word: "Son", phonetic: "/sʌn/", chinese: "儿子", difficulty: 1, examples: [{ en: "Their son is very smart.", cn: "他们的儿子很聪明。", context: "夸奖孩子" }, { en: "He is proud of his son.", cn: "他为儿子感到骄傲。", context: "情感表达" }] },
-                    { word: "Daughter", phonetic: "/ˈdɔːtər/", chinese: "女儿", difficulty: 1, examples: [{ en: "His daughter loves dancing.", cn: "他的女儿喜欢跳舞。", context: "兴趣爱好" }, { en: "She has a beautiful daughter.", cn: "她有一个漂亮的女儿。", context: "外貌描述" }] },
-                    { word: "Grandmother", phonetic: "/ˈɡrænmʌðər/", chinese: "奶奶/外婆", difficulty: 2, examples: [{ en: "My grandmother makes great cookies.", cn: "我祖母做的饼干很棒。", context: "家庭美食" }, { en: "Grandmother lives in the countryside.", cn: "祖母住在乡下。", context: "居住描述" }] },
-                    { word: "Grandfather", phonetic: "/ˈɡrænfɑːðər/", chinese: "爷爷/外公", difficulty: 2, examples: [{ en: "My grandfather tells me stories.", cn: "我祖父给我讲故事。", context: "家庭互动" }, { en: "Grandfather is eighty years old.", cn: "祖父八十岁了。", context: "年龄描述" }] },
-                    { word: "Friend", phonetic: "/frend/", chinese: "朋友", difficulty: 1, examples: [{ en: "She is my best friend.", cn: "她是我最好的朋友。", context: "友谊介绍" }, { en: "I have many friends at school.", cn: "我在学校有很多朋友。", context: "社交场景" }] },
-                    { word: "Parents", phonetic: "/ˈperənts/", chinese: "父母", difficulty: 1, examples: [{ en: "My parents are very kind.", cn: "我父母很和蔼。", context: "家庭描述" }, { en: "I live with my parents.", cn: "我和父母住在一起。", context: "居住描述" }] }
-                ]
-            },
-            food: {
-                name: "食物饮料", icon: "🍕", words: [
-                    { word: "Water", phonetic: "/ˈwɔːtər/", chinese: "水", difficulty: 1, examples: [{ en: "Can I have a glass of water?", cn: "能给我一杯水吗？", context: "餐厅点单" }, { en: "I drink water every day.", cn: "我每天喝水。", context: "日常习惯" }] },
-                    { word: "Bread", phonetic: "/bred/", chinese: "面包", difficulty: 1, examples: [{ en: "I bought fresh bread.", cn: "我买了新鲜面包。", context: "购物场景" }, { en: "She made bread from scratch.", cn: "她从头开始做面包。", context: "烹饪场景" }] },
-                    { word: "Rice", phonetic: "/raɪs/", chinese: "米饭", difficulty: 1, examples: [{ en: "We eat rice every day.", cn: "我们每天吃米饭。", context: "饮食习惯" }, { en: "Would you like some rice?", cn: "你想吃些米饭吗？", context: "餐桌询问" }] },
-                    { word: "Apple", phonetic: "/ˈæpl/", chinese: "苹果", difficulty: 1, examples: [{ en: "An apple a day keeps the doctor away.", cn: "一天一苹果，医生远离我。", context: "健康谚语" }, { en: "I prefer red apples.", cn: "我更喜欢红苹果。", context: "偏好表达" }] },
-                    { word: "Chicken", phonetic: "/ˈtʃɪkɪn/", chinese: "鸡肉", difficulty: 1, examples: [{ en: "I ordered fried chicken.", cn: "我点了炸鸡。", context: "餐厅点单" }, { en: "Chicken is my favorite meat.", cn: "鸡肉是我最喜欢的肉。", context: "食物偏好" }] },
-                    { word: "Coffee", phonetic: "/ˈkɔːfi/", chinese: "咖啡", difficulty: 1, examples: [{ en: "I need a cup of coffee.", cn: "我需要一杯咖啡。", context: "早晨习惯" }, { en: "Would you like coffee or tea?", cn: "你想喝咖啡还是茶？", context: "招待客人" }] },
-                    { word: "Tea", phonetic: "/tiː/", chinese: "茶", difficulty: 1, examples: [{ en: "I drink tea every afternoon.", cn: "我每天下午喝茶。", context: "日常习惯" }, { en: "Would you like some tea?", cn: "你想喝点茶吗？", context: "招待客人" }] },
-                    { word: "Milk", phonetic: "/mɪlk/", chinese: "牛奶", difficulty: 1, examples: [{ en: "I drink milk every morning.", cn: "我每天早上喝牛奶。", context: "早餐习惯" }, { en: "The milk is fresh.", cn: "牛奶很新鲜。", context: "评价食物" }] },
-                    { word: "Egg", phonetic: "/eɡ/", chinese: "鸡蛋", difficulty: 1, examples: [{ en: "I had an egg for breakfast.", cn: "我早餐吃了一个鸡蛋。", context: "早餐描述" }, { en: "She boiled two eggs.", cn: "她煮了两个鸡蛋。", context: "烹饪场景" }] },
-                    { word: "Fish", phonetic: "/fɪʃ/", chinese: "鱼", difficulty: 1, examples: [{ en: "I like to eat fish.", cn: "我喜欢吃鱼。", context: "食物偏好" }, { en: "The fish is very fresh.", cn: "鱼很新鲜。", context: "评价食物" }] },
-                    { word: "Vegetable", phonetic: "/ˈvedʒtəbl/", chinese: "蔬菜", difficulty: 1, examples: [{ en: "Eat more vegetables.", cn: "多吃蔬菜。", context: "健康建议" }, { en: "I buy vegetables at the market.", cn: "我在市场买蔬菜。", context: "购物场景" }] },
-                    { word: "Fruit", phonetic: "/fruːt/", chinese: "水果", difficulty: 1, examples: [{ en: "I eat fruit every day.", cn: "我每天吃水果。", context: "健康习惯" }, { en: "What fruit do you like?", cn: "你喜欢什么水果？", context: "询问偏好" }] }
-                ]
-            },
-            animals: {
-                name: "动物", icon: "🐾", words: [
-                    { word: "Dog", phonetic: "/dɔːɡ/", chinese: "狗", difficulty: 1, examples: [{ en: "I have a pet dog.", cn: "我有一只宠物狗。", context: "宠物介绍" }, { en: "The dog is barking loudly.", cn: "狗在大声叫。", context: "场景描述" }] },
-                    { word: "Cat", phonetic: "/kæt/", chinese: "猫", difficulty: 1, examples: [{ en: "The cat is sleeping on the sofa.", cn: "猫在沙发上睡觉。", context: "家庭场景" }, { en: "She loves cats very much.", cn: "她非常喜欢猫。", context: "偏好表达" }] },
-                    { word: "Bird", phonetic: "/bɜːrd/", chinese: "鸟", difficulty: 1, examples: [{ en: "The bird is singing in the tree.", cn: "鸟在树上唱歌。", context: "自然场景" }, { en: "I saw a beautiful bird today.", cn: "我今天看到了一只漂亮的鸟。", context: "日常观察" }] },
-                    { word: "Horse", phonetic: "/hɔːrs/", chinese: "马", difficulty: 1, examples: [{ en: "He rides a horse every weekend.", cn: "他每个周末都骑马。", context: "休闲活动" }, { en: "The horse runs fast.", cn: "马跑得很快。", context: "动物能力" }] },
-                    { word: "Elephant", phonetic: "/ˈelɪfənt/", chinese: "大象", difficulty: 2, examples: [{ en: "The elephant is very big.", cn: "大象非常大。", context: "动物描述" }, { en: "We saw elephants at the zoo.", cn: "我们在动物园看到了大象。", context: "游览场景" }] },
-                    { word: "Panda", phonetic: "/ˈpændə/", chinese: "熊猫", difficulty: 1, examples: [{ en: "Pandas are from China.", cn: "熊猫来自中国。", context: "地理知识" }, { en: "The panda is eating bamboo.", cn: "熊猫在吃竹子。", context: "动物行为" }] }
-                ]
-            },
-            body: {
-                name: "身体部位", icon: "🧍", words: [
-                    { word: "Head", phonetic: "/hed/", chinese: "头", difficulty: 1, examples: [{ en: "I have a headache.", cn: "我头疼。", context: "健康表达" }, { en: "She nodded her head.", cn: "她点了点头。", context: "肢体语言" }] },
-                    { word: "Hand", phonetic: "/hænd/", chinese: "手", difficulty: 1, examples: [{ en: "Please raise your hand.", cn: "请举手。", context: "课堂场景" }, { en: "He shook my hand.", cn: "他握了我的手。", context: "见面礼仪" }] },
-                    { word: "Eye", phonetic: "/aɪ/", chinese: "眼睛", difficulty: 1, examples: [{ en: "She has beautiful blue eyes.", cn: "她有漂亮的蓝眼睛。", context: "外貌描述" }, { en: "Close your eyes and count to ten.", cn: "闭上眼睛数到十。", context: "游戏场景" }] },
-                    { word: "Mouth", phonetic: "/maʊθ/", chinese: "嘴", difficulty: 1, examples: [{ en: "Open your mouth wide.", cn: "把嘴张大。", context: "看医生" }, { en: "She has a small mouth.", cn: "她有一张小嘴。", context: "外貌描述" }] },
-                    { word: "Foot", phonetic: "/fʊt/", chinese: "脚", difficulty: 1, examples: [{ en: "My foot hurts.", cn: "我的脚疼。", context: "健康表达" }, { en: "He stood on one foot.", cn: "他单脚站立。", context: "动作描述" }] },
-                    { word: "Heart", phonetic: "/hɑːrt/", chinese: "心", difficulty: 2, examples: [{ en: "My heart beats fast.", cn: "我的心跳很快。", context: "情感表达" }, { en: "She has a kind heart.", cn: "她有一颗善良的心。", context: "性格描述" }] }
-                ]
-            },
-            time: {
-                name: "时间日期", icon: "⏰", words: [
-                    { word: "Today", phonetic: "/təˈdeɪ/", chinese: "今天", difficulty: 1, examples: [{ en: "What's the plan for today?", cn: "今天的计划是什么？", context: "日常询问" }, { en: "I'm busy today.", cn: "我今天很忙。", context: "状态描述" }] },
-                    { word: "Tomorrow", phonetic: "/təˈmɒroʊ/", chinese: "明天", difficulty: 1, examples: [{ en: "See you tomorrow!", cn: "明天见！", context: "告别场景" }, { en: "I'll call you tomorrow.", cn: "我明天给你打电话。", context: "承诺场景" }] },
-                    { word: "Yesterday", phonetic: "/ˈjestərdeɪ/", chinese: "昨天", difficulty: 1, examples: [{ en: "I went shopping yesterday.", cn: "我昨天去购物了。", context: "过去活动" }, { en: "Yesterday was a great day.", cn: "昨天是美好的一天。", context: "回忆描述" }] },
-                    { word: "Morning", phonetic: "/ˈmɔːrnɪŋ/", chinese: "早上", difficulty: 1, examples: [{ en: "I exercise every morning.", cn: "我每天早上锻炼。", context: "日常习惯" }, { en: "The meeting is in the morning.", cn: "会议在早上。", context: "时间安排" }] },
-                    { word: "Night", phonetic: "/naɪt/", chinese: "夜晚", difficulty: 1, examples: [{ en: "The stars shine at night.", cn: "星星在夜晚闪耀。", context: "自然描述" }, { en: "I study English at night.", cn: "我晚上学英语。", context: "学习习惯" }] }
-                ]
-            },
-            places: {
-                name: "地点场所", icon: "🏠", words: [
-                    { word: "Home", phonetic: "/hoʊm/", chinese: "家", difficulty: 1, examples: [{ en: "I'm going home now.", cn: "我现在要回家了。", context: "日常表达" }, { en: "My home is not far from here.", cn: "我家离这儿不远。", context: "指路场景" }] },
-                    { word: "School", phonetic: "/skuːl/", chinese: "学校", difficulty: 1, examples: [{ en: "I walk to school every day.", cn: "我每天走路去学校。", context: "通勤方式" }, { en: "The school is very big.", cn: "这所学校很大。", context: "描述场所" }] },
-                    { word: "Hospital", phonetic: "/ˈhɒspɪtl/", chinese: "医院", difficulty: 2, examples: [{ en: "She works at the hospital.", cn: "她在医院工作。", context: "职业介绍" }, { en: "I need to go to the hospital.", cn: "我需要去医院。", context: "健康场景" }] },
-                    { word: "Restaurant", phonetic: "/ˈrestərɒnt/", chinese: "餐厅", difficulty: 2, examples: [{ en: "Let's eat at that restaurant.", cn: "我们去那家餐厅吃吧。", context: "用餐邀请" }, { en: "This restaurant serves great food.", cn: "这家餐厅的食物很棒。", context: "评价餐厅" }] },
-                    { word: "Park", phonetic: "/pɑːrk/", chinese: "公园", difficulty: 1, examples: [{ en: "Let's go for a walk in the park.", cn: "我们去公园散步吧。", context: "休闲邀请" }, { en: "Children are playing in the park.", cn: "孩子们在公园里玩。", context: "场景描述" }] }
-                ]
-            },
-            emotions: {
-                name: "情感描述", icon: "😊", words: [
-                    { word: "Happy", phonetic: "/ˈhæpi/", chinese: "开心的", difficulty: 1, examples: [{ en: "I'm so happy to see you!", cn: "见到你我很开心！", context: "见面问候" }, { en: "She looks very happy today.", cn: "她今天看起来很开心。", context: "观察他人" }] },
-                    { word: "Sad", phonetic: "/sæd/", chinese: "伤心的", difficulty: 1, examples: [{ en: "Don't be sad, everything will be fine.", cn: "别伤心，一切都会好起来的。", context: "安慰他人" }, { en: "He looks sad today.", cn: "他今天看起来很伤心。", context: "观察他人" }] },
-                    { word: "Angry", phonetic: "/ˈæŋɡri/", chinese: "生气的", difficulty: 1, examples: [{ en: "Why are you so angry?", cn: "你为什么这么生气？", context: "询问原因" }, { en: "She got angry at the news.", cn: "她听到这个消息很生气。", context: "情绪反应" }] },
-                    { word: "Tired", phonetic: "/taɪərd/", chinese: "累的", difficulty: 1, examples: [{ en: "I'm very tired after work.", cn: "下班后我很累。", context: "工作状态" }, { en: "You look tired, you should rest.", cn: "你看起来很累，应该休息一下。", context: "关心他人" }] },
-                    { word: "Excited", phonetic: "/ɪkˈsaɪtɪd/", chinese: "兴奋的", difficulty: 2, examples: [{ en: "I'm so excited about the trip!", cn: "我对这次旅行很兴奋！", context: "表达期待" }, { en: "The children are very excited.", cn: "孩子们很兴奋。", context: "场景描述" }] },
-                    { word: "Nervous", phonetic: "/ˈnɜːrvəs/", chinese: "紧张的", difficulty: 2, examples: [{ en: "I'm nervous about the interview.", cn: "我对面试感到紧张。", context: "面试前" }, { en: "Don't be nervous, you'll do great.", cn: "别紧张，你会做得很好的。", context: "鼓励他人" }] }
-                ]
-            },
-            transport: {
-                name: "交通工具", icon: "🚗", words: [
-                    { word: "Car", phonetic: "/kɑːr/", chinese: "汽车", difficulty: 1, examples: [{ en: "I drive a car to work.", cn: "我开车去上班。", context: "通勤方式" }, { en: "Can you give me a ride in your car?", cn: "你能开车载我一程吗？", context: "请求搭车" }] },
-                    { word: "Bus", phonetic: "/bʌs/", chinese: "公交车", difficulty: 1, examples: [{ en: "I take the bus to school.", cn: "我坐公交车去学校。", context: "通勤方式" }, { en: "The bus is late again.", cn: "公交车又晚点了。", context: "抱怨场景" }] },
-                    { word: "Train", phonetic: "/treɪn/", chinese: "火车", difficulty: 1, examples: [{ en: "The train leaves at 9 AM.", cn: "火车早上9点出发。", context: "出行计划" }, { en: "I prefer traveling by train.", cn: "我更喜欢坐火车旅行。", context: "偏好表达" }] },
-                    { word: "Plane", phonetic: "/pleɪn/", chinese: "飞机", difficulty: 1, examples: [{ en: "We're flying on a plane tomorrow.", cn: "我们明天坐飞机。", context: "旅行计划" }, { en: "The plane is delayed by two hours.", cn: "飞机晚点两小时。", context: "机场场景" }] },
-                    { word: "Bike", phonetic: "/baɪk/", chinese: "自行车", difficulty: 1, examples: [{ en: "I ride my bike to work.", cn: "我骑自行车去上班。", context: "通勤方式" }, { en: "She bought a new bike.", cn: "她买了一辆新自行车。", context: "购物场景" }] }
-                ]
-            },
-weather: {
-                name: "天气状况", icon: "🌤️", words: [
-                    { word: "Sunny", phonetic: "/ˈsʌni/", chinese: "晴朗的", difficulty: 1, examples: [{ en: "It's a sunny day today.", cn: "今天是个晴天。", context: "天气描述" }, { en: "I love sunny weather.", cn: "我喜欢晴朗的天气。", context: "天气偏好" }] },
-                    { word: "Rainy", phonetic: "/ˈreɪni/", chinese: "下雨的", difficulty: 1, examples: [{ en: "It's rainy outside.", cn: "外面在下雨。", context: "天气描述" }, { en: "Don't forget your umbrella on rainy days.", cn: "雨天别忘了带伞。", context: "提醒" }] },
-                    { word: "Cloudy", phonetic: "/ˈklaʊdi/", chinese: "多云的", difficulty: 1, examples: [{ en: "The sky is cloudy today.", cn: "今天天空多云。", context: "天气描述" }, { en: "It might rain, it's very cloudy.", cn: "可能会下雨，天很多云。", context: "天气预测" }] },
-                    { word: "Cold", phonetic: "/koʊld/", chinese: "冷的", difficulty: 1, examples: [{ en: "It's very cold outside.", cn: "外面很冷。", context: "天气描述" }, { en: "Wear a jacket, it's cold today.", cn: "穿件夹克，今天很冷。", context: "关心提醒" }] },
-                    { word: "Hot", phonetic: "/hɑːt/", chinese: "热的", difficulty: 1, examples: [{ en: "It's so hot in summer.", cn: "夏天很热。", context: "季节描述" }, { en: "I need something cold to drink, it's hot.", cn: "天热，我需要喝点冷的。", context: "需求表达" }] }
-                ]
-            },
-            phrases: {
-                name: "常用短语", icon: "💬", words: [
-                    { word: "A lot of", phonetic: "/ə lɒt əv/", chinese: "许多/大量", difficulty: 1, examples: [{ en: "There are a lot of books on the shelf.", cn: "书架上有很多书。", context: "描述数量" }, { en: "She has a lot of friends.", cn: "她有很多朋友。", context: "社交描述" }] },
-                    { word: "Lots of", phonetic: "/lɒts əv/", chinese: "许多/大量", difficulty: 1, examples: [{ en: "We have lots of time.", cn: "我们有很多时间。", context: "时间充裕" }, { en: "There are lots of flowers in the garden.", cn: "花园里有很多花。", context: "场景描述" }] },
-                    { word: "Kind of", phonetic: "/kaɪnd əv/", chinese: "有点/相当", difficulty: 1, examples: [{ en: "It's kind of cold today.", cn: "今天有点冷。", context: "天气描述" }, { en: "I'm kind of tired.", cn: "我有点累了。", context: "状态描述" }] },
-                    { word: "A bit", phonetic: "/ə bɪt/", chinese: "一点/稍微", difficulty: 1, examples: [{ en: "I'm a bit hungry.", cn: "我有点饿。", context: "表达需求" }, { en: "It's a bit late.", cn: "有点晚了。", context: "时间描述" }] },
-                    { word: "At first", phonetic: "/æt fɜːrst/", chinese: "首先/起初", difficulty: 1, examples: [{ en: "At first, I was nervous.", cn: "起初，我很紧张。", context: "初始感受" }, { en: "At first, she didn't believe me.", cn: "起初，她不相信我。", context: "反应描述" }] },
-                    { word: "At last", phonetic: "/æt læst/", chinese: "最后/终于", difficulty: 1, examples: [{ en: "At last, we found the answer.", cn: "终于，我们找到了答案。", context: "成功时刻" }, { en: "At last, the bus arrived.", cn: "公交车终于来了。", context: "等待结果" }] },
-                    { word: "In fact", phonetic: "/ɪn fækt/", chinese: "实际上/事实上", difficulty: 1, examples: [{ en: "In fact, I already knew.", cn: "实际上，我已经知道了。", context: "真相揭示" }, { en: "He looks young, but in fact he's 40.", cn: "他看起来年轻，但实际上他40岁了。", context: "真相描述" }] },
-                    { word: "Of course", phonetic: "/əv kɔːrs/", chinese: "当然", difficulty: 1, examples: [{ en: "Of course, I can help you.", cn: "当然，我可以帮你。", context: "乐于助人" }, { en: "Of course, you're welcome to stay.", cn: "当然，欢迎你留下来。", context: "邀请确认" }] },
-                    { word: "All right", phonetic: "/ɔːl raɪt/", chinese: "好吧/还好", difficulty: 1, examples: [{ en: "Are you all right?", cn: "你还好吗？", context: "关心问候" }, { en: "It's all right, don't worry.", cn: "没事的，别担心。", context: "安慰他人" }] },
-                    { word: "So far", phonetic: "/soʊ fɑːr/", chinese: "到目前为止", difficulty: 1, examples: [{ en: "So far, everything is good.", cn: "到目前为止一切都好。", context: "进度描述" }, { en: "How are you doing so far?", cn: "到目前为止你做得怎么样？", context: "进度询问" }] },
-                    { word: "By the way", phonetic: "/baɪ ðə weɪ/", chinese: "顺便说一下", difficulty: 1, examples: [{ en: "By the way, did you see the movie?", cn: "顺便问一下，你看了那部电影吗？", context: "题外话" }, { en: "By the way, thanks for your help.", cn: "顺便说一句，谢谢你的帮助。", context: "补充感谢" }] },
-                    { word: "As well", phonetic: "/æz wel/", chinese: "也/同样", difficulty: 1, examples: [{ en: "She speaks English as well.", cn: "她也会说英语。", context: "附加能力" }, { en: "I'll come as well.", cn: "我也会来。", context: "参与确认" }] },
-                    { word: "At once", phonetic: "/æt wʌns/", chinese: "立刻/马上", difficulty: 1, examples: [{ en: "Please come at once.", cn: "请马上来。", context: "紧急请求" }, { en: "I understood at once.", cn: "我立刻就明白了。", context: "快速理解" }] },
-                    { word: "Right now", phonetic: "/raɪt naʊ/", chinese: "现在/此刻", difficulty: 1, examples: [{ en: "I'm busy right now.", cn: "我现在很忙。", context: "即时状态" }, { en: "Call me right now.", cn: "马上给我打电话。", context: "紧急要求" }] },
-                    { word: "Just now", phonetic: "/dʒʌst naʊ/", chinese: "刚才/刚刚", difficulty: 1, examples: [{ en: "I saw him just now.", cn: "我刚才看到他了。", context: "近期事件" }, { en: "She left just now.", cn: "她刚刚离开。", context: "刚发生" }] },
-                    { word: "Not yet", phonetic: "/nɒt jet/", chinese: "还没有", difficulty: 1, examples: [{ en: "I'm not ready yet.", cn: "我还没有准备好。", context: "等待状态" }, { en: "He hasn't come yet.", cn: "他还没有来。", context: "等待描述" }] },
-                    { word: "Over there", phonetic: "/ˈoʊvər ðeər/", chinese: "在那边", difficulty: 1, examples: [{ en: "The book is over there.", cn: "书在那边。", context: "指路" }, { en: "Look over there!", cn: "看那边！", context: "引起注意" }] },
-                    { word: "Here and there", phonetic: "/hɪər ænd ðeər/", chinese: "到处/各处", difficulty: 2, examples: [{ en: "There are flowers here and there.", cn: "到处都有花。", context: "场景描述" }, { en: "People were sitting here and there.", cn: "人们到处坐着。", context: "分布描述" }] },
-                    { word: "Take care of", phonetic: "/teɪk keər əv/", chinese: "照顾/处理", difficulty: 1, examples: [{ en: "Please take care of my dog.", cn: "请帮我照顾狗。", context: "请求帮助" }, { en: "She takes good care of her children.", cn: "她很好地照顾孩子们。", context: "描述照顾" }] },
-                    { word: "Look after", phonetic: "/lʊk ˈɑːftər/", chinese: "照顾/照料", difficulty: 1, examples: [{ en: "Who will look after the baby?", cn: "谁来照顾宝宝？", context: "询问责任" }, { en: "I can look after myself.", cn: "我可以照顾好自己。", context: "独立表达" }] },
-                    { word: "Care about", phonetic: "/keər əˈbaʊt/", chinese: "关心/在意", difficulty: 1, examples: [{ en: "I don't care about the result.", cn: "我不关心结果。", context: "态度表达" }, { en: "She really cares about her friends.", cn: "她很关心她的朋友。", context: "情感描述" }] },
-                    { word: "Deal with", phonetic: "/diːl wɪð/", chinese: "处理/对付", difficulty: 2, examples: [{ en: "I can deal with this problem.", cn: "我能处理这个问题。", context: "能力表达" }, { en: "How do you deal with stress?", cn: "你是如何应对压力的？", context: "方法询问" }] },
-                    { word: "Get along with", phonetic: "/ɡet əˈlɔːŋ wɪð/", chinese: "与...相处", difficulty: 2, examples: [{ en: "I get along well with my classmates.", cn: "我和同学相处很好。", context: "关系描述" }, { en: "How do you get along with your roommate?", cn: "你和室友相处得怎么样？", context: "关系询问" }] },
-                    { word: " come from", phonetic: "/kʌm frɒm/", chinese: "来自/出身于", difficulty: 1, examples: [{ en: "Where do you come from?", cn: "你来自哪里？", context: "询问来历" }, { en: "She comes from China.", cn: "她来自中国。", context: "来源描述" }] },
-                    { word: "Be good at", phonetic: "/biː ɡʊd æt/", chinese: "擅长", difficulty: 1, examples: [{ en: "I'm good at math.", cn: "我擅长数学。", context: "能力描述" }, { en: "She's good at singing.", cn: "她擅长唱歌。", context: "技能描述" }] },
-                    { word: "Be interested in", phonetic: "/biː ˈɪntrəstɪd ɪn/", chinese: "对...感兴趣", difficulty: 1, examples: [{ en: "I'm interested in music.", cn: "我对音乐感兴趣。", context: "兴趣表达" }, { en: "Are you interested in this job?", cn: "你对这份工作感兴趣吗？", context: "询问兴趣" }] },
-                    { word: "Wait for", phonetic: "/weɪt fɔːr/", chinese: "等待", difficulty: 1, examples: [{ en: "I'm waiting for the bus.", cn: "我在等公交车。", context: "等待描述" }, { en: "Please wait for me.", cn: "请等我。", context: "请求等待" }] },
-                    { word: "Listen to", phonetic: "/ˈlɪsn tuː/", chinese: "听", difficulty: 1, examples: [{ en: "Listen to the music.", cn: "听音乐。", context: "动作请求" }, { en: "You should listen to your parents.", cn: "你应该听父母的话。", context: "建议" }] },
-                    { word: "Look at", phonetic: "/lʊk æt/", chinese: "看", difficulty: 1, examples: [{ en: "Look at the picture.", cn: "看这张图片。", context: "引导注意" }, { en: "She looks at herself in the mirror.", cn: "她看着镜子中的自己。", context: "动作描述" }] },
-                    { word: "Look for", phonetic: "/lʊk fɔːr/", chinese: "寻找", difficulty: 1, examples: [{ en: "I'm looking for my keys.", cn: "我在找钥匙。", context: "寻找描述" }, { en: "What are you looking for?", cn: "你在找什么？", context: "询问目标" }] },
-                    { word: "Play with", phonetic: "/pleɪ wɪð/", chinese: "和...玩", difficulty: 1, examples: [{ en: "The children are playing with toys.", cn: "孩子们在玩玩具。", context: "玩耍描述" }, { en: "Can I play with you?", cn: "我可以和你一起玩吗？", context: "邀请玩耍" }] },
-                    { word: "Talk to", phonetic: "/tɔːk tuː/", chinese: "和...说话", difficulty: 1, examples: [{ en: "I want to talk to the manager.", cn: "我想和经理谈谈。", context: "请求交谈" }, { en: "She is talking to her friend.", cn: "她在和朋友说话。", context: "对话描述" }] },
-                    { word: "Help with", phonetic: "/help wɪð/", chinese: "帮助(做)...", difficulty: 1, examples: [{ en: "Can you help me with this?", cn: "你能帮我做这个吗？", context: "请求帮助" }, { en: "She helps with the housework.", cn: "她帮忙做家务。", context: "帮助描述" }] },
-                    { word: "Think about", phonetic: "/θɪŋk əˈbaʊt/", chinese: "思考/考虑", difficulty: 1, examples: [{ en: "I'm thinking about the future.", cn: "我在考虑未来。", context: "思考状态" }, { en: "What are you thinking about?", cn: "你在想什么？", context: "询问想法" }] },
-                    { word: "depend on", phonetic: "/dɪˈpend ɒn/", chinese: "依靠/取决于", difficulty: 2, examples: [{ en: "It depends on the weather.", cn: "这取决于天气。", context: "条件依赖" }, { en: "You can depend on me.", cn: "你可以依靠我。", context: "信任表达" }] },
-                    { word: "belong to", phonetic: "/bɪˈlɔːŋ tuː/", chinese: "属于", difficulty: 2, examples: [{ en: "This book belongs to me.", cn: "这本书是我的。", context: "所属表达" }, { en: "Which team does he belong to?", cn: "他属于哪个队？", context: "归属询问" }] },
-                    { word: "Be similar to", phonetic: "/biː ˈsɪmɪlər tuː/", chinese: "与...相似", difficulty: 2, examples: [{ en: "My dress is similar to hers.", cn: "我的连衣裙和她的相似。", context: "比较描述" }, { en: "This movie is similar to that one.", cn: "这部电影和那部相似。", context: "比较描述" }] },
-                    { word: "Be different from", phonetic: "/biː ˈdɪfrənt frɒm/", chinese: "与...不同", difficulty: 1, examples: [{ en: "This is different from that.", cn: "这个和那个不同。", context: "比较描述" }, { en: "My plan is different from yours.", cn: "我的计划和你不同。", context: "方案比较" }] },
-                    { word: "Be proud of", phonetic: "/biː praʊd əv/", chinese: "以...自豪", difficulty: 2, examples: [{ en: "I'm proud of my mother.", cn: "我为妈妈感到骄傲。", context: "自豪感" }, { en: "She is proud of her work.", cn: "她为自己的工作感到自豪。", context: "成就感" }] },
-                    { word: "Be tired of", phonetic: "/biː ˈtaɪərd əv/", chinese: "厌倦", difficulty: 2, examples: [{ en: "I'm tired of this job.", cn: "我厌倦了这份工作。", context: "抱怨表达" }, { en: "She's tired of waiting.", cn: "她等累了。", context: "疲劳表达" }] },
-                    { word: "Be used to", phonetic: "/biː juːzd tuː/", chinese: "习惯于", difficulty: 2, examples: [{ en: "I'm used to getting up early.", cn: "我习惯早起。", context: "习惯描述" }, { en: "Are you used to the food?", cn: "你习惯这里的食物吗？", context: "适应询问" }] },
-                    { word: "Get ready for", phonetic: "/ɡet ˈredi fɔːr/", chinese: "为...做准备", difficulty: 1, examples: [{ en: "Get ready for school.", cn: "准备好上学。", context: "准备指令" }, { en: "We're getting ready for the party.", cn: "我们在为聚会做准备。", context: "准备活动" }] },
-                    { word: "Set up", phonetic: "/set ʌp/", chinese: "建立/设置", difficulty: 2, examples: [{ en: "Let's set up a new website.", cn: "让我们建立一个新网站。", context: "创建项目" }, { en: "Please set up the equipment.", cn: "请安装设备。", context: "设置指令" }] },
-                    { word: "Pick up", phonetic: "/pɪk ʌp/", chinese: "捡起/接", difficulty: 2, examples: [{ en: "Please pick up the trash.", cn: "请把垃圾捡起来。", context: "清洁请求" }, { en: "I'll pick you up at 8.", cn: "我8点接你。", context: "接人" }] },
-                    { word: "Give up", phonetic: "/ɡɪv ʌp/", chinese: "放弃", difficulty: 2, examples: [{ en: "Don't give up!", cn: "不要放弃！", context: "鼓励他人" }, { en: "She gave up smoking.", cn: "她戒烟了。", context: "戒除习惯" }] },
-                    { word: "Turn on", phonetic: "/tɜːrn ɒn/", chinese: "打开(开关)", difficulty: 1, examples: [{ en: "Turn on the light.", cn: "打开灯。", context: "指令" }, { en: "Please turn on the TV.", cn: "请打开电视。", context: "请求" }] },
-                    { word: "Turn off", phonetic: "/tɜːrn ɒf/", chinese: "关闭(开关)", difficulty: 1, examples: [{ en: "Turn off the computer.", cn: "关闭电脑。", context: "指令" }, { en: "Please turn off the phone.", cn: "请把手机关掉。", context: "请求" }] },
-                    { word: "Put on", phonetic: "/pʊt ɒn/", chinese: "穿上", difficulty: 1, examples: [{ en: "Put on your coat.", cn: "穿上你的外套。", context: "指令" }, { en: "She put on her dress.", cn: "她穿上了连衣裙。", context: "穿衣描述" }] },
-                    { word: "Take off", phonetic: "/teɪk ɒf/", chinese: "脱下/起飞", difficulty: 1, examples: [{ en: "Take off your shoes.", cn: "脱掉鞋子。", context: "指令" }, { en: "The plane will take off soon.", cn: "飞机即将起飞。", context: "航班信息" }] },
-                    { word: "Put away", phonetic: "/pʊt əˈweɪ/", chinese: "收拾好", difficulty: 1, examples: [{ en: "Put away your toys.", cn: "把你的玩具收拾好。", context: "整理指令" }, { en: "Please put away the books.", cn: "请把书收拾好。", context: "请求" }] },
-                    { word: "Throw away", phonetic: "/θroʊ əˈweɪ/", chinese: "扔掉", difficulty: 2, examples: [{ en: "Throw away the trash.", cn: "扔掉垃圾。", context: "清洁指令" }, { en: "Don't throw away old clothes.", cn: "不要扔掉旧衣服。", context: "建议" }] },
-                    { word: "Find out", phonetic: "/faɪnd aʊt/", chinese: "发现/查明", difficulty: 2, examples: [{ en: "Find out the truth.", cn: "查明真相。", context: "调查指令" }, { en: "Let's find out what happened.", cn: "让我们弄清楚发生了什么。", context: "调查" }] },
-                    { word: "Figure out", phonetic: "/ˈfɪɡjʊr aʊt/", chinese: "想出/理解", difficulty: 2, examples: [{ en: "Figure out the answer.", cn: "想出答案。", context: "思考" }, { en: "I can't figure it out.", cn: "我想不出来。", context: "困惑" }] },
-                    { word: "Hang up", phonetic: "/hæŋ ʌp/", chinese: "挂断/挂起", difficulty: 2, examples: [{ en: "Hang up your coat.", cn: "把你的外套挂起来。", context: "整理" }, { en: "Please don't hang up.", cn: "���不要挂断。", context: "通话请求" }] },
-                    { word: "Call back", phonetic: "/kɔːl bæk/", chinese: "回电话", difficulty: 2, examples: [{ en: "I'll call back later.", cn: "我稍后回电话。", context: "承诺回电" }, { en: "Please call me back.", cn: "请给我回电话。", context: "请求回电" }] },
-                    { word: "Come back", phonetic: "/kʌm bæk/", chinese: "回来", difficulty: 1, examples: [{ en: "Come back home.", cn: "回家来。", context: "召唤" }, { en: "I'll come back tomorrow.", cn: "我明天回来。", context: "返回承诺" }] },
-                    { word: "Go back", phonetic: "/ɡoʊ bæk/", chinese: "回去", difficulty: 1, examples: [{ en: "Go back to your seat.", cn: "回到你的座位上去。", context: "指令" }, { en: "I want to go back home.", cn: "我想回家。", context: "愿望" }] },
-                    { word: "Get back", phonetic: "/ɡet bæk/", chinese: "回来/取回", difficulty: 2, examples: [{ en: "Get back to work.", cn: "回去工作。", context: "督促" }, { en: "I'll get my book back.", cn: "我要拿回我的书。", context: "取回" }] },
-                    { word: "Bring back", phonetic: "/brɪŋ bæk/", chinese: "带回", difficulty: 2, examples: [{ en: "Bring back your homework.", cn: "把你的作业带回来。", context: "指令" }, { en: "Please bring back the book.", cn: "请把书带回来。", context: "请求" }] },
-                    { word: "Come up", phonetic: "/kʌm ʌp/", chinese: "出现/升起", difficulty: 2, examples: [{ en: "Something came up.", cn: "出了点事。", context: "突发情况" }, { en: "The sun comes up early.", cn: "太阳升起来得早。", context: "自然现象" }] },
-                    { word: "Get up", phonetic: "/ɡet ʌp/", chinese: "起床", difficulty: 1, examples: [{ en: "It's time to get up.", cn: "起床时间到了。", context: "早晨" }, { en: "I get up at 6 every day.", cn: "我每天6点起床。", context: "作息" }] },
-                    { word: "Stand up", phonetic: "/stænd ʌp/", chinese: "站起来", difficulty: 1, examples: [{ en: "Please stand up.", cn: "请站起来。", context: "指令" }, { en: "Everyone stand up!", cn: "大家都站起来！", context: "号召" }] },
-                    { word: "Sit down", phonetic: "/sɪt daʊn/", chinese: "坐下", difficulty: 1, examples: [{ en: "Please sit down.", cn: "请坐。", context: "礼貌指令" }, { en: "Sit down here.", cn: "坐这里。", context: "邀请" }] },
-                    { word: "Wake up", phonetic: "/weɪk ʌp/", chinese: "醒来/叫醒", difficulty: 1, examples: [{ en: "I wake up at 7.", cn: "我7点醒来。", context: "作息" }, { en: "Please wake me up at 6.", cn: "请6点叫我起床。", context: "请求" }] },
-                    { word: "Fall down", phonetic: "/fɔːl daʊn/", chinese: "跌倒/倒下", difficulty: 1, examples: [{ en: "He fell down.", cn: "他摔倒了。", context: "意外" }, { en: "The tree fell down.", cn: "树倒了。", context: "场景描述" }] },
-                    { word: "Write down", phonetic: "/raɪt daʊn/", chinese: "写下", difficulty: 1, examples: [{ en: "Write down your name.", cn: "写下你的名字。", context: "指令" }, { en: "Please write down this number.", cn: "请记下这个号码。", context: "记录" }] },
-                    { word: "Copy down", phonetic: "/ˈkɒpi daʊn/", chinese: "抄写", difficulty: 1, examples: [{ en: "Copy down the sentence.", cn: "抄写这个句子。", context: "学习任务" }, { en: "Please copy down the notes.", cn: "请抄写笔记。", context: "请求" }] },
-                    { word: "Slow down", phonetic: "/sloʊ daʊn/", chinese: "慢下来", difficulty: 2, examples: [{ en: "Slow down, please.", cn: "请慢一点。", context: "提醒" }, { en: "You should slow down.", cn: "你应该慢下来。", context: "建议" }] },
-                    { word: "Break down", phonetic: "/breɪk daʊn/", chinese: "坏了/崩溃", difficulty: 2, examples: [{ en: "My car broke down.", cn: "我的车坏了。", context: "故障" }, { en: "She broke down crying.", cn: "她哭了。", context: "情绪崩溃" }] },
-                    { word: "Cut down", phonetic: "/kʌt daʊn/", chinese: "减少/砍倒", difficulty: 2, examples: [{ en: "Cut down the tree.", cn: "砍倒这棵树。", context: "砍树" }, { en: "You should cut down on sugar.", cn: "你应该减少糖的摄入。", context: "健康建议" }] },
-                    { word: "Keep down", phonetic: "/kiːp daʊn/", chinese: "降低/抑制", difficulty: 2, examples: [{ en: "Keep your voice down.", cn: "小点声。", context: "提醒" }, { en: "Keep the noise down.", cn: "降低噪音。", context: "请求" }] },
-                    { word: "Calm down", phonetic: "/kɑːm daʊn/", chinese: "冷静下来", difficulty: 1, examples: [{ en: "Calm down, please.", cn: "请冷静下来。", context: "安慰" }, { en: "You need to calm down.", cn: "你需要冷静下来。", context: "建议" }] },
-                    { word: "Cool down", phonetic: "/kuːl daʊn/", chinese: "冷静下来/冷却", difficulty: 1, examples: [{ en: "Let me cool down.", cn: "让我冷静一下。", context: "需要冷静" }, { en: "The weather cooled down.", cn: "天气凉快了。", context: "天气变化" }] },
-                    { word: "Warm up", phonetic: "/wɔːrm ʌp/", chinese: "热身/变暖", difficulty: 2, examples: [{ en: "Let's warm up before exercise.", cn: "让我们运动前热热身。", context: "运动准备" }, { en: "The room is warming up.", cn: "房间暖和起来了。", context: "温度变化" }] },
-                    { word: "Cheer up", phonetic: "/tʃɪr ʌp/", chinese: "振作起来", difficulty: 2, examples: [{ en: "Cheer up! Everything will be fine.", cn: "振作起来！一切都会好的。", context: "鼓励" }, { en: "She tried to cheer him up.", cn: "她努力让他开心起来。", context: "安慰他人" }] },
-                    { word: "Look up", phonetic: "/lʊk ʌp/", chinese: "查找/向上看", difficulty: 2, examples: [{ en: "Look up the word in the dictionary.", cn: "在字典里查这个单词。", context: "查询" }, { en: "Look up at the sky.", cn: "抬头看天空。", context: "动作描述" }] },
-                    { word: "Make up", phonetic: "/meɪk ʌp/", chinese: "组成/化妆/弥补", difficulty: 2, examples: [{ en: "Ten students make up the group.", cn: "十个学生组成这个小组。", context: "组成" }, { en: "She likes to make up.", cn: "她喜欢化妆。", context: "化妆" }] },
-                    { word: "Think up", phonetic: "/θɪŋk ʌp/", chinese: "想出", difficulty: 2, examples: [{ en: "Think up a good idea.", cn: "想个好主意。", context: "思考" }, { en: "Can you think up a plan?", cn: "你能想出一个计划吗？", context: "请求思考" }] },
-                    { word: "Show up", phonetic: "/ʃoʊ ʌp/", chinese: "出现/露面", difficulty: 2, examples: [{ en: "She didn't show up.", cn: "她没有出现。", context: "失约" }, { en: "Please show up on time.", cn: "请准时出现。", context: "要求" }] },
-                    { word: "Grow up", phonetic: "/ɡroʊ ʌp/", chinese: "长大", difficulty: 1, examples: [{ en: "I want to be a doctor when I grow up.", cn: "我长大想当医生。", context: "梦想" }, { en: "She grew up in Shanghai.", cn: "她在上海长大。", context: "成长" }] },
-                    { word: "Fix up", phonetic: "/fɪks ʌp/", chinese: "修理/整理", difficulty: 2, examples: [{ en: "Fix up the room.", cn: "整理房间。", context: "整理" }, { en: "He's fixing up his car.", cn: "他在修车。", context: "修理" }] },
-                    { word: "Clean up", phonetic: "/kliːn ʌp/", chinese: "打扫干净", difficulty: 1, examples: [{ en: "Clean up your room.", cn: "打扫你的房间。", context: "指令" }, { en: "Let's clean up the house.", cn: "我们打扫房子吧。", context: "清洁" }] },
-                    { word: "Dress up", phonetic: "/dres ʌp/", chinese: "打扮/穿上盛装", difficulty: 1, examples: [{ en: "She likes to dress up.", cn: "她喜欢打扮。", context: "穿着" }, { en: "Dress up for the party.", cn: "为聚会穿上盛装。", context: "场合穿着" }] },
-                    { word: "End up", phonetic: "/end ʌp/", chinese: "最终/结果...", difficulty: 2, examples: [{ en: "I ended up staying home.", cn: "我结果待在家里。", context: "结果" }, { en: "He ended up with nothing.", cn: "他最终一无所有。", context: "结果" }] },
-                    { word: "Give away", phonetic: "/ɡɪv əˈweɪ/", chinese: "赠送/泄露", difficulty: 2, examples: [{ en: "She gave away her books.", cn: "她把书送人了。", context: "赠送" }, { en: "Don't give away the secret.", cn: "不要泄露秘密。", context: "保密" }] },
-                    { word: "Pass out", phonetic: "/pæs aʊt/", chinese: "昏倒/分发", difficulty: 2, examples: [{ en: "He passed out.", cn: "他昏倒了。", context: "紧急情况" }, { en: "Please pass out the papers.", cn: "请分发试卷。", context: "分发" }] },
-                    { word: "Hand out", phonetic: "/hænd aʊt/", chinese: "分发", difficulty: 2, examples: [{ en: "Hand out the flyers.", cn: "分发传单。", context: "分发" }, { en: "The teacher handouts.", cn: "老师发材料。", context: "教学" }] }
-                ]
-            }
-        };
+const exampleDatabase = {
+    greetings: { name: "基础问候", icon: "👋", words: [
+        { word: "Hello", phonetic: "/həˈloʊ/", chinese: "你好", difficulty: 1, examples: [] },
+        { word: "Goodbye", phonetic: "/ɡʊdˈbaɪ/", chinese: "再见", difficulty: 1, examples: [] },
+        { word: "Please", phonetic: "/pliːz/", chinese: "请", difficulty: 1, examples: [] },
+        { word: "Thank you", phonetic: "/θæŋk juː/", chinese: "谢谢", difficulty: 1, examples: [] },
+        { word: "Sorry", phonetic: "/ˈsɒri/", chinese: "对不起", difficulty: 1, examples: [] },
+        { word: "Good morning", phonetic: "/ɡʊd ˈmɔːrnɪŋ/", chinese: "早上好", difficulty: 1, examples: [] },
+        { word: "Good night", phonetic: "/ɡʊd naɪt/", chinese: "晚安", difficulty: 1, examples: [] },
+        { word: "How are you", phonetic: "/haʊ ɑːr juː/", chinese: "你好吗", difficulty: 1, examples: [] },
+        { word: "Welcome", phonetic: "/ˈwelkəm/", chinese: "欢迎", difficulty: 1, examples: [] },
+        { word: "Nice to meet you", phonetic: "/naɪs tuː miːt juː/", chinese: "很高兴认识你", difficulty: 1, examples: [] }
+    ]},
+    basic_verbs: { name: "基础动词", icon: "🏃", words: [
+        { word: "Run", phonetic: "/rʌn/", chinese: "跑", difficulty: 1, examples: [] },
+        { word: "Eat", phonetic: "/iːt/", chinese: "吃", difficulty: 1, examples: [] },
+        { word: "Drink", phonetic: "/drɪŋk/", chinese: "喝", difficulty: 1, examples: [] },
+        { word: "Read", phonetic: "/riːd/", chinese: "读", difficulty: 1, examples: [] },
+        { word: "Write", phonetic: "/raɪt/", chinese: "写", difficulty: 1, examples: [] },
+        { word: "Sleep", phonetic: "/sliːp/", chinese: "睡觉", difficulty: 1, examples: [] },
+        { word: "Walk", phonetic: "/wɔːk/", chinese: "走", difficulty: 1, examples: [] },
+        { word: "Talk", phonetic: "/tɔːk/", chinese: "说话", difficulty: 1, examples: [] },
+        { word: "Listen", phonetic: "/ˈlɪsn/", chinese: "听", difficulty: 1, examples: [] },
+        { word: "Speak", phonetic: "/spiːk/", chinese: "说", difficulty: 1, examples: [] },
+        { word: "Look", phonetic: "/lʊk/", chinese: "看", difficulty: 1, examples: [] },
+        { word: "See", phonetic: "/siː/", chinese: "看见", difficulty: 1, examples: [] },
+        { word: "Think", phonetic: "/θɪŋk/", chinese: "想", difficulty: 1, examples: [] },
+        { word: "Know", phonetic: "/noʊ/", chinese: "知道", difficulty: 1, examples: [] },
+        { word: "Want", phonetic: "/wɒnt/", chinese: "想要", difficulty: 1, examples: [] },
+        { word: "Need", phonetic: "/niːd/", chinese: "需要", difficulty: 1, examples: [] },
+        { word: "Give", phonetic: "/ɡɪv/", chinese: "给", difficulty: 1, examples: [] },
+        { word: "Take", phonetic: "/teɪk/", chinese: "拿", difficulty: 1, examples: [] },
+        { word: "Make", phonetic: "/meɪk/", chinese: "制作", difficulty: 1, examples: [] },
+        { word: "Play", phonetic: "/pleɪ/", chinese: "玩", difficulty: 1, examples: [] }
+    ]},
+    family: { name: "家庭", icon: "👨‍👩‍👧", words: [
+        { word: "Mother", phonetic: "/ˈmʌðər/", chinese: "妈妈", difficulty: 1, examples: [] },
+        { word: "Father", phonetic: "/ˈfɑːðər/", chinese: "爸爸", difficulty: 1, examples: [] },
+        { word: "Brother", phonetic: "/ˈbrʌðər/", chinese: "兄弟", difficulty: 1, examples: [] },
+        { word: "Sister", phonetic: "/ˈsɪstər/", chinese: "姐妹", difficulty: 1, examples: [] },
+        { word: "Son", phonetic: "/sʌn/", chinese: "儿子", difficulty: 1, examples: [] },
+        { word: "Daughter", phonetic: "/ˈdɔːtər/", chinese: "女儿", difficulty: 1, examples: [] },
+        { word: "Friend", phonetic: "/frend/", chinese: "朋友", difficulty: 1, examples: [] },
+        { word: "Parents", phonetic: "/ˈperənts/", chinese: "父母", difficulty: 1, examples: [] }
+    ]},
+    food: { name: "食物", icon: "🍕", words: [
+        { word: "Water", phonetic: "/ˈwɔːtər/", chinese: "水", difficulty: 1, examples: [] },
+        { word: "Bread", phonetic: "/bred/", chinese: "面包", difficulty: 1, examples: [] },
+        { word: "Rice", phonetic: "/raɪs/", chinese: "米饭", difficulty: 1, examples: [] },
+        { word: "Apple", phonetic: "/ˈæpl/", chinese: "苹果", difficulty: 1, examples: [] },
+        { word: "Chicken", phonetic: "/ˈtʃɪkɪn/", chinese: "鸡肉", difficulty: 1, examples: [] },
+        { word: "Coffee", phonetic: "/ˈkɔːfi/", chinese: "咖啡", difficulty: 1, examples: [] },
+        { word: "Tea", phonetic: "/tiː/", chinese: "茶", difficulty: 1, examples: [] },
+        { word: "Milk", phonetic: "/mɪlk/", chinese: "牛奶", difficulty: 1, examples: [] },
+        { word: "Egg", phonetic: "/eɡ/", chinese: "鸡蛋", difficulty: 1, examples: [] },
+        { word: "Fish", phonetic: "/fɪʃ/", chinese: "鱼", difficulty: 1, examples: [] },
+        { word: "Vegetable", phonetic: "/ˈvedʒtəbl/", chinese: "蔬菜", difficulty: 1, examples: [] },
+        { word: "Fruit", phonetic: "/fruːt/", chinese: "水果", difficulty: 1, examples: [] }
+    ]},
+    animals: { name: "动物", icon: "🐾", words: [
+        { word: "Dog", phonetic: "/dɔːɡ/", chinese: "狗", difficulty: 1, examples: [] },
+        { word: "Cat", phonetic: "/kæt/", chinese: "猫", difficulty: 1, examples: [] },
+        { word: "Bird", phonetic: "/bɜːrd/", chinese: "鸟", difficulty: 1, examples: [] },
+        { word: "Horse", phonetic: "/hɔːrs/", chinese: "马", difficulty: 1, examples: [] },
+        { word: "Elephant", phonetic: "/ˈelɪfənt/", chinese: "大象", difficulty: 2, examples: [] },
+        { word: "Panda", phonetic: "/ˈpændə/", chinese: "熊猫", difficulty: 1, examples: [] }
+    ]},
+    time: { name: "时间", icon: "⏰", words: [
+        { word: "Today", phonetic: "/təˈdeɪ/", chinese: "今天", difficulty: 1, examples: [] },
+        { word: "Tomorrow", phonetic: "/təˈmɒroʊ/", chinese: "明天", difficulty: 1, examples: [] },
+        { word: "Yesterday", phonetic: "/ˈjestərdeɪ/", chinese: "昨天", difficulty: 1, examples: [] },
+        { word: "Morning", phonetic: "/ˈmɔːrnɪŋ/", chinese: "早上", difficulty: 1, examples: [] },
+        { word: "Night", phonetic: "/naɪt/", chinese: "夜晚", difficulty: 1, examples: [] }
+    ]},
+    places: { name: "地点", icon: "🏠", words: [
+        { word: "Home", phonetic: "/hoʊm/", chinese: "家", difficulty: 1, examples: [] },
+        { word: "School", phonetic: "/skuːl/", chinese: "学校", difficulty: 1, examples: [] },
+        { word: "Hospital", phonetic: "/ˈhɒspɪtl/", chinese: "医院", difficulty: 2, examples: [] },
+        { word: "Restaurant", phonetic: "/ˈrestərɒnt/", chinese: "餐厅", difficulty: 2, examples: [] },
+        { word: "Park", phonetic: "/pɑːrk/", chinese: "公园", difficulty: 1, examples: [] }
+    ]},
+    transport: { name: "交通", icon: "🚗", words: [
+        { word: "Car", phonetic: "/kɑːr/", chinese: "汽车", difficulty: 1, examples: [] },
+        { word: "Bus", phonetic: "/bʌs/", chinese: "公交车", difficulty: 1, examples: [] },
+        { word: "Train", phonetic: "/treɪn/", chinese: "火车", difficulty: 1, examples: [] },
+        { word: "Plane", phonetic: "/pleɪn/", chinese: "飞机", difficulty: 1, examples: [] },
+        { word: "Bike", phonetic: "/baɪk/", chinese: "自行车", difficulty: 1, examples: [] }
+    ]},
+    weather: { name: "天气", icon: "🌤️", words: [
+        { word: "Sunny", phonetic: "/ˈsʌni/", chinese: "晴朗的", difficulty: 1, examples: [] },
+        { word: "Rainy", phonetic: "/ˈreɪni/", chinese: "下雨的", difficulty: 1, examples: [] },
+        { word: "Cloudy", phonetic: "/ˈklaʊdi/", chinese: "多云的", difficulty: 1, examples: [] },
+        { word: "Cold", phonetic: "/koʊld/", chinese: "冷的", difficulty: 1, examples: [] },
+        { word: "Hot", phonetic: "/hɑːt/", chinese: "热的", difficulty: 1, examples: [] }
+    ]},
+    phrases: { name: "短语", icon: "💬", words: [
+        { word: "A lot of", phonetic: "/ə lɒt əv/", chinese: "许多", difficulty: 1, examples: [] },
+        { word: "Kind of", phonetic: "/kaɪnd əv/", chinese: "有点", difficulty: 1, examples: [] },
+        { word: "A bit", phonetic: "/ə bɪt/", chinese: "一点", difficulty: 1, examples: [] },
+        { word: "At first", phonetic: "/æt fɜːrst/", chinese: "首先", difficulty: 1, examples: [] },
+        { word: "At last", phonetic: "/æt læst/", chinese: "最后", difficulty: 1, examples: [] },
+        { word: "In fact", phonetic: "/ɪn fækt/", chinese: "实际上", difficulty: 1, examples: [] },
+        { word: "Of course", phonetic: "/əv kɔːrs/", chinese: "当然", difficulty: 1, examples: [] },
+        { word: "So far", phonetic: "/soʊ fɑːr/", chinese: "到目前为止", difficulty: 1, examples: [] },
+        { word: "By the way", phonetic: "/baɪ ðə weɪ/", chinese: "顺便说", difficulty: 1, examples: [] },
+        { word: "Right now", phonetic: "/raɪt naʊ/", chinese: "现在", difficulty: 1, examples: [] },
+        { word: "Take care of", phonetic: "/teɪk keər əv/", chinese: "照顾", difficulty: 1, examples: [] },
+        { word: "Look after", phonetic: "/lʊk ˈɑːftər/", chinese: "照料", difficulty: 1, examples: [] },
+        { word: "Be good at", phonetic: "/biː ɡʊd æt/", chinese: "擅长", difficulty: 1, examples: [] },
+        { word: "Wait for", phonetic: "/weɪt fɔːr/", chinese: "等待", difficulty: 1, examples: [] },
+        { word: "Listen to", phonetic: "/ˈlɪsn tuː/", chinese: "听", difficulty: 1, examples: [] },
+        { word: "Look at", phonetic: "/lʊk æt/", chinese: "看", difficulty: 1, examples: [] },
+        { word: "Look for", phonetic: "/lʊk fɔːr/", chinese: "寻找", difficulty: 1, examples: [] },
+        { word: "Turn on", phonetic: "/tɜːrn ɒn/", chinese: "打开", difficulty: 1, examples: [] },
+        { word: "Turn off", phonetic: "/tɜːrn ɒf/", chinese: "关闭", difficulty: 1, examples: [] },
+        { word: "Put on", phonetic: "/pʊt ɒn/", chinese: "穿上", difficulty: 1, examples: [] },
+        { word: "Take off", phonetic: "/teɪk ɒf/", chinese: "脱下", difficulty: 1, examples: [] },
+        { word: "Get up", phonetic: "/ɡet ʌp/", chinese: "起床", difficulty: 1, examples: [] },
+        { word: "Sit down", phonetic: "/sɪt daʊn/", chinese: "坐下", difficulty: 1, examples: [] },
+        { word: "Come back", phonetic: "/kʌm bæk/", chinese: "回来", difficulty: 1, examples: [] },
+        { word: "Grow up", phonetic: "/ɡroʊ ʌp/", chinese: "长大", difficulty: 1, examples: [] },
+        { word: "Find out", phonetic: "/faɪnd aʊt/", chinese: "发现", difficulty: 2, examples: [] },
+        { word: "Give up", phonetic: "/ɡɪv ʌp/", chinese: "放弃", difficulty: 2, examples: [] },
+        { word: "Calm down", phonetic: "/kɑːm daʊn/", chinese: "冷静下来", difficulty: 1, examples: [] },
+        { word: "Cheer up", phonetic: "/tʃɪr ʌp/", chinese: "振作起来", difficulty: 2, examples: [] }
+    ]}
+};
 
-        // 合并词库：有例句的优先
-        function mergeDatabases(examplesDB, largeDB) {
-            const merged = {};
-            
-            // 先添加有例句的分类
-            Object.keys(examplesDB).forEach(key => {
-                merged[key] = examplesDB[key];
-            });
-            
-            // 添加大词库中的其他分类
-            Object.keys(largeDB).forEach(key => {
-                if (!merged[key]) {
-                    merged[key] = largeDB[key];
-                } else {
-                    // 合并词汇，去重
-                    const existingWords = new Set(merged[key].words.map(w => w.word.toLowerCase()));
-                    const newWords = largeDB[key].words.filter(w => !existingWords.has(w.word.toLowerCase()));
-                    merged[key].words = [...merged[key].words, ...newWords];
-                }
-            });
-            
-            return merged;
+function mergeDatabases(a, b) {
+    const m = {};
+    Object.keys(a).forEach(k => m[k] = a[k]);
+    Object.keys(b).forEach(k => {
+        if (!m[k]) m[k] = b[k];
+        else {
+            const s = new Set(m[k].words.map(w => w.word.toLowerCase()));
+            m[k].words = [...m[k].words, ...b[k].words.filter(w => !s.has(w.word.toLowerCase()))];
         }
+    });
+    return m;
+}
 
-        const db = mergeDatabases(exampleDatabase, typeof wordDatabase !== 'undefined' ? wordDatabase : {});
-        
-        let appState = { currentView: 'learn', currentCategory: Object.keys(db)[0] || 'greetings', searchQuery: '', learnedWords: {}, bookmarkedWords: {}, studyHistory: {}, streak: 0, lastStudyDate: null, todayCount: 0, speechRate: 1.0, currentPage: 1, itemsPerPage: 30, quizSettings: { count: 10, mode: 'all' }, quizState: { questions: [], currentIndex: 0, correct: 0, answered: 0, inProgress: false } };
-        
-        function loadState() {
-            const s = localStorage.getItem('speakEasyState');
-            if (s) { const p = JSON.parse(s); appState = {...appState, ...p}; }
-            updateStreak();
-        }
-        function saveState() { localStorage.setItem('speakEasyState', JSON.stringify(appState)); }
-        function updateStreak() {
-            const t = new Date().toDateString();
-            if (appState.lastStudyDate && appState.lastStudyDate !== t) {
-                const lastDate = new Date(appState.lastStudyDate);
-                const diffDays = Math.floor((new Date(t) - lastDate) / (1000*60*60*24));
-                if (diffDays > 1) appState.streak = 0;
-            }
-            if (appState.lastStudyDate !== t) appState.todayCount = 0;
-            document.getElementById('streakCount').textContent = appState.streak;
-            document.getElementById('todayCount').textContent = appState.todayCount;
-        }
-        
-        function renderCategories() {
-            const c = document.getElementById('categoryList');
-            c.innerHTML = '';
-            Object.entries(db).forEach(([k,v]) => {
-                const li = document.createElement('li');
-                li.className = `category-item ${k === appState.currentCategory ? 'active' : ''}`;
-                li.innerHTML = `<div class="category-name"><span class="category-icon">${v.icon}</span><span>${v.name}</span></div><span class="category-count">${v.words.length}</span>`;
-                li.onclick = () => { appState.currentCategory = k; appState.currentPage = 1; renderCategories(); renderContent(); };
-                c.appendChild(li);
-            });
-        }
-        
-        function renderContent() {
-            const m = document.getElementById('mainContent'), cat = db[appState.currentCategory];
-            let words = cat.words;
-            if (appState.searchQuery) {
-                const q = appState.searchQuery.toLowerCase();
-                words = words.filter(w => w.word.toLowerCase().includes(q) || w.chinese.toLowerCase().includes(q));
-            }
-            const learned = words.filter(w => appState.learnedWords[w.word]).length;
-            const totalPages = Math.ceil(words.length / appState.itemsPerPage);
-            if (appState.currentPage > totalPages) appState.currentPage = totalPages || 1;
-            const start = (appState.currentPage - 1) * appState.itemsPerPage;
-            const pageWords = words.slice(start, start + appState.itemsPerPage);
-            
-            m.innerHTML = `
-                <h2 class="section-title">${cat.icon} ${cat.name} <span style="font-size:0.875rem;color:var(--text-secondary)">${learned}/${words.length}</span></h2>
-                <div class="progress-section"><div class="progress-header"><span>学习进度</span><span>${words.length?Math.round(learned/words.length*100):0}%</span></div><div class="progress-bar"><div class="progress-fill" style="width:${words.length?learned/words.length*100:0}%"></div></div></div>
-                <div class="words-grid">${pageWords.map(w => `
-                    <div class="word-card ${appState.learnedWords[w.word]?'learned':''}" data-word="${w.word}">
-                        <div class="word-header">
-                            <div class="word-main">
-                                <div class="word-english">${w.word}<span class="difficulty-badge difficulty-${w.difficulty}">${w.difficulty===1?'简单':w.difficulty===2?'中等':'困难'}</span></div>
-                                <div class="word-phonetic">${w.phonetic || ''}</div>
-                                <div class="word-chinese">${w.chinese}</div>
-                            </div>
-                            <div class="word-actions">
-                                <button class="action-btn" onclick="speak('${w.word}')" title="发音">🔊</button>
-                                <button class="action-btn" onclick="toggleLearned('${w.word}')">${appState.learnedWords[w.word]?'✅':'⬜'}</button>
-                            </div>
-                        </div>
-                        ${w.examples && w.examples.length ? `
-                            <div class="examples-section">
-                                ${w.examples.map(ex => `
-                                    <div class="example-item">
-                                        <div class="example-en" onclick="speak('${ex.en.replace(/'/g, "\\'")}')">🔊 ${ex.en}</div>
-                                        <div class="example-cn">${ex.cn}</div>
-                                        <div class="example-context">📍 ${ex.context}</div>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        ` : ''}
-                    </div>
-                `).join('')}</div>
-                ${words.length > appState.itemsPerPage ? `
-                    <div class="pagination" style="display:flex;justify-content:center;gap:0.5rem;margin-top:1rem;align-items:center;">
-                        <button class="control-btn" onclick="changePage(-1)" ${appState.currentPage === 1 ? 'disabled' : ''} style="opacity:${appState.currentPage === 1 ? 0.5 : 1}">上一页</button>
-                        <span style="color:var(--text-secondary)">第 ${appState.currentPage} / ${totalPages} 页 (共${words.length}词)</span>
-                        <button class="control-btn" onclick="changePage(1)" ${appState.currentPage >= totalPages ? 'disabled' : ''} style="opacity:${appState.currentPage >= totalPages ? 0.5 : 1}">下一页</button>
-                    </div>
-                ` : ''}
-            `;
-        }
-        function changePage(delta) {
-            const cat = db[appState.currentCategory];
-            const words = appState.searchQuery ? cat.words.filter(w => w.word.toLowerCase().includes(appState.searchQuery.toLowerCase()) || w.chinese.toLowerCase().includes(appState.searchQuery.toLowerCase())) : cat.words;
-            const totalPages = Math.ceil(words.length / appState.itemsPerPage);
-            appState.currentPage = Math.max(1, Math.min(totalPages, appState.currentPage + delta));
-            renderContent();
-        }
-        
-        function speak(t) { if('speechSynthesis' in window) { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang='en-US'; u.rate=appState.speechRate; window.speechSynthesis.speak(u); } }
-        function toggleLearned(w) { 
-            appState.learnedWords[w] = !appState.learnedWords[w]; 
-            if(appState.learnedWords[w]) { 
-                const t=new Date().toDateString(); 
-                if(appState.lastStudyDate!==t) { appState.streak++; appState.lastStudyDate=t; appState.todayCount=0; } 
-                appState.todayCount++; 
-                if(!appState.studyHistory[w]) appState.studyHistory[w]=[]; 
-                appState.studyHistory[w].push(Date.now()); 
-            } 
-            saveState(); updateStreak(); renderContent(); 
-            showToast(appState.learnedWords[w]?'✅ 已学会':'⬜ 未学会'); 
-        }
-        function showToast(m) { const t=document.getElementById('toast'); document.getElementById('toastMessage').textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2000); }
-        
-        function getQuizWords() {
-            const all = []; Object.values(db).forEach(c => all.push(...c.words));
-            const learned = all.filter(w => appState.learnedWords[w.word]);
-            let pool = [];
-            if (appState.quizSettings.mode === 'learned' && learned.length > 0) {
-                pool = learned;
-            } else if (appState.quizSettings.mode === 'category') {
-                const cat = db[appState.currentCategory];
-                pool = cat ? cat.words : all;
-            } else {
-                pool = all;
-            }
-            return pool;
-        }
-        
-        function startQuiz() {
-            const pool = getQuizWords();
-            if (pool.length < 4) {
-                showToast('单词数量不足，至少需要4个');
-                return;
-            }
-            const count = Math.min(appState.quizSettings.count, pool.length);
-            const shuffled = [...pool].sort(() => Math.random() - 0.5);
-            appState.quizState = {
-                questions: shuffled.slice(0, count),
-                currentIndex: 0,
-                correct: 0,
-                answered: 0,
-                inProgress: true
-            };
-            renderQuizView();
-            saveState();
-        }
-        
-        function renderQuizView() {
-            const s = appState.quizState;
-            const all = getQuizWords();
-            
-            if (!s.inProgress) {
-                const total = Object.keys(db).reduce((sum, k) => sum + db[k].words.length, 0);
-                const learned = all.filter(w => appState.learnedWords[w.word]).length;
-                document.getElementById('mainContent').innerHTML = `
-                    <h2 class="section-title">🎮 单词测试</h2>
-                    <div class="quiz-section">
-                        <div style="margin-bottom:1rem">
-                            <label style="display:block;margin-bottom:0.5rem;color:var(--text-secondary)">题目数量</label>
-                            <select id="quizCount" style="width:100%;padding:0.75rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:1rem;">
-                                <option value="5" ${appState.quizSettings.count===5?'selected':''}>5题</option>
-                                <option value="10" ${appState.quizSettings.count===10?'selected':''}>10题</option>
-                                <option value="15" ${appState.quizSettings.count===15?'selected':''}>15题</option>
-                                <option value="20" ${appState.quizSettings.count===20?'selected':''}>20题</option>
-                                <option value="30" ${appState.quizSettings.count===30?'selected':''}>30题</option>
-                                <option value="50" ${appState.quizSettings.count===50?'selected':''}>50题</option>
-                            </select>
-                        </div>
-                        <div style="margin-bottom:1rem">
-                            <label style="display:block;margin-bottom:0.5rem;color:var(--text-secondary)">测试范围</label>
-                            <select id="quizMode" style="width:100%;padding:0.75rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:1rem;">
-                                <option value="all" ${appState.quizSettings.mode==='all'?'selected':''}>全部单词 (${total}词)</option>
-                                <option value="learned" ${appState.quizSettings.mode==='learned'?'selected':''}>已学习 (${learned}词)</option>
-                                <option value="category" ${appState.quizSettings.mode==='category'?'selected':''}>当前分类</option>
-                            </select>
-                        </div>
-                        <button class="control-btn" onclick="applyQuizSettings()" style="width:100%">开始测试</button>
-                    </div>
-                    <div class="empty-state" style="margin-top:1rem">
-                        <div class="empty-state-icon">📝</div>
-                        <div>设置题目数量和范围，然后点击开始测试</div>
-                    </div>
-                `;
-                return;
-            }
-            
-            if (!s.questions || s.questions.length === 0) {
-                appState.quizState.inProgress = false;
-                renderQuizView();
-                return;
-            }
-            
-            if (s.currentIndex >= s.questions.length) {
-                renderQuizResult();
-                return;
-            }
-            
-            const q = s.questions[s.currentIndex];
-            const opts = [q, ...all.filter(w => w.word !== q.word).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
-            
-            document.getElementById('mainContent').innerHTML = `
-                <h2 class="section-title">🎮 单词测试 <span style="font-size:0.875rem;color:var(--text-secondary)">${s.currentIndex + 1}/${s.questions.length}</span></h2>
-                <div class="quiz-section">
-                    <div style="font-size:1.5rem;text-align:center;margin-bottom:1rem;cursor:pointer" onclick="speak('${q.word.replace(/'/g, "\\'")}')">🔊 ${q.word}</div>
-                    <div class="quiz-options">${opts.map((o, i) => `<div class="quiz-option" data-index="${i}" data-correct="${o.word === q.word}" onclick="checkAnswer(this)">${o.chinese.split(',')[0]}</div>`).join('')}</div>
-                    <div style="display:flex;justify-content:space-between;margin-top:1rem;color:var(--text-secondary)">
-                        <span>正确: ${s.correct}</span>
-                        <span>进度: ${s.currentIndex}/${s.questions.length}</span>
-                    </div>
+const db = mergeDatabases(exampleDatabase, typeof wordDatabase !== 'undefined' ? wordDatabase : {});
+let state = JSON.parse(localStorage.getItem('englishState') || '{}');
+let app = {
+    cat: state.cat || Object.keys(db)[0],
+    page: state.page || 1,
+    perPage: 15,
+    view: 'learn',
+    learned: state.learned || {},
+    streak: state.streak || 0,
+    lastDate: state.lastDate,
+    today: state.today || 0,
+    quiz: { count: 10, questions: [], index: 0, correct: 0 }
+};
+
+function save() {
+    localStorage.setItem('englishState', JSON.stringify({
+        cat: app.cat, learned: app.learned, streak: app.streak, lastDate: app.lastDate, today: app.today
+    }));
+}
+
+function shuffle(a) { return a.sort(() => Math.random() - 0.5); }
+
+function speak(t) {
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(t);
+        u.lang = 'en-US';
+        window.speechSynthesis.speak(u);
+    }
+}
+
+function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 1000);
+}
+
+function updateStreak() {
+    const today = new Date().toDateString();
+    if (app.lastDate !== today) {
+        app.streak++;
+        app.lastDate = today;
+        app.today = 0;
+    }
+}
+
+function toggleLearned(w) {
+    app.learned[w] = !app.learned[w];
+    if (app.learned[w]) {
+        updateStreak();
+        app.today++;
+    } else {
+        app.today = Math.max(0, app.today - 1);
+    }
+    save();
+    renderLearn();
+    toast(app.learned[w] ? '✅ 已学会' : '⬜ 未学会');
+}
+
+function renderTags() {
+    const t = document.getElementById('tags');
+    t.innerHTML = Object.entries(db).map(([k, v]) =>
+        `<div class="tag ${k === app.cat ? 'active' : ''}" onclick="app.cat='${k}';app.page=1;render()">${v.name}</div>`
+    ).join('');
+}
+
+function renderProgress(words) {
+    const learned = words.filter(w => app.learned[w.word]).length;
+    const total = words.length;
+    const pct = total ? Math.round(learned / total * 100) : 0;
+    document.getElementById('progressText').textContent = `已学 ${learned}/${total}`;
+    document.getElementById('progressPercent').textContent = `${pct}%`;
+    document.getElementById('progressFill').style.width = `${pct}%`;
+}
+
+function renderLearn() {
+    const cat = db[app.cat];
+    let words = cat.words;
+    if (app.search) {
+        const q = app.search.toLowerCase();
+        words = words.filter(w => w.word.toLowerCase().includes(q) || w.chinese.toLowerCase().includes(q));
+    }
+    renderProgress(words);
+    const totalPages = Math.ceil(words.length / app.perPage);
+    app.page = Math.min(app.page, totalPages);
+    const start = (app.page - 1) * app.perPage;
+    const list = words.slice(start, start + app.perPage);
+    
+    let html = '<div class="word-list">';
+    html += list.map(w => `
+        <div class="word-card ${app.learned[w.word] ? 'learned' : ''}">
+            <div class="word-top">
+                <div class="word-main">
+                    <div class="word-en">${w.word}</div>
+                    <div class="word-phonetic">${w.phonetic || ''}</div>
+                    <div class="word-cn">${w.chinese}</div>
                 </div>
-                <button class="control-btn" onclick="endQuiz()" style="width:100%;margin-top:0.5rem;background:var(--bg-lighter)">结束测试</button>
-            `;
-        }
-        
-        function applyQuizSettings() {
-            const countSelect = document.getElementById('quizCount');
-            const modeSelect = document.getElementById('quizMode');
-            appState.quizSettings.count = parseInt(countSelect.value);
-            appState.quizSettings.mode = modeSelect.value;
-            startQuiz();
-            saveState();
-        }
-        
-        function checkAnswer(el) {
-            if (el.style.pointerEvents === 'none') return;
-            document.querySelectorAll('.quiz-option').forEach(o => { o.style.pointerEvents = 'none'; if (o.dataset.correct === 'true') o.classList.add('correct'); });
-            const isCorrect = el.dataset.correct === 'true';
-            if (isCorrect) {
-                appState.quizState.correct++;
-            } else {
-                el.classList.add('wrong');
-            }
-            appState.quizState.answered++;
-            showToast(isCorrect ? '✅ 正确' : '❌ 错误');
-            setTimeout(() => {
-                appState.quizState.currentIndex++;
-                renderQuizView();
-            }, 800);
-        }
-        
-        function renderQuizResult() {
-            const s = appState.quizState;
-            const percent = s.questions.length > 0 ? Math.round(s.correct / s.questions.length * 100) : 0;
-            document.getElementById('mainContent').innerHTML = `
-                <h2 class="section-title">🎮 测试完成</h2>
-                <div class="quiz-section">
-                    <div style="text-align:center;margin-bottom:1.5rem">
-                        <div style="font-size:3rem;font-weight:bold;color:var(--secondary)">${percent}%</div>
-                        <div style="color:var(--text-secondary)">${s.correct} / ${s.questions.length} 正确</div>
-                    </div>
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
-                        <div class="stat-card"><div class="stat-card-value">${s.correct}</div><div class="stat-card-label">正确</div></div>
-                        <div class="stat-card"><div class="stat-card-value">${s.questions.length - s.correct}</div><div class="stat-card-label">错误</div></div>
-                    </div>
-                    <div style="display:flex;gap:0.5rem;margin-top:1.5rem">
-                        <button class="control-btn" onclick="startQuiz()" style="flex:1">再测一次</button>
-                        <button class="control-btn" onclick="endQuiz();renderContent()" style="flex:1;background:var(--bg-lighter)">返回学习</button>
-                    </div>
+                <div class="word-actions">
+                    <button class="action-btn" onclick="speak('${w.word}')">🔊</button>
+                    <button class="action-btn" onclick="toggleLearned('${w.word}')">${app.learned[w.word] ? '✅' : '⬜'}</button>
                 </div>
-            `;
-        }
-        
-        function endQuiz() {
-            appState.quizState.inProgress = false;
-            renderQuizView();
-            saveState();
-        }
-        
-        function renderStatsView() {
-            let total=0,learned=0; Object.values(db).forEach(c=>{ total+=c.words.length; learned+=c.words.filter(w=>appState.learnedWords[w.word]).length; });
-            document.getElementById('mainContent').innerHTML = `<h2 class="section-title">📊 学习统计</h2><div class="stats-grid"><div class="stat-card"><div class="stat-card-value">${total}</div><div class="stat-card-label">总单词</div></div><div class="stat-card"><div class="stat-card-value">${learned}</div><div class="stat-card-label">已学习</div></div><div class="stat-card"><div class="stat-card-value">${total?Math.round(learned/total*100):0}%</div><div class="stat-card-label">完成度</div></div><div class="stat-card"><div class="stat-card-value">${appState.streak}</div><div class="stat-card-label">连续天数</div></div></div>`;
-        }
-        function renderReviewView() {
-            document.getElementById('mainContent').innerHTML = `<h2 class="section-title">🔄 复习</h2><div class="quiz-section"><p style="text-align:center;color:var(--text-secondary)">复习功能将根据艾宾浩斯遗忘曲线自动安排</p></div>`;
-        }
-        
-        document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => {
-            document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));
-            b.classList.add('active');
-            appState.currentView = b.dataset.view;
-            if(appState.currentView==='learn') renderContent();
-            else if(appState.currentView==='quiz') renderQuizView();
-            else if(appState.currentView==='stats') renderStatsView();
-            else if(appState.currentView==='review') renderReviewView();
-            closeSidebar();
-        });
-        
-        function toggleSidebar() {
-            const sidebar = document.querySelector('.sidebar');
-            sidebar.classList.toggle('show');
-        }
-        
-        function closeSidebar() {
-            if (window.innerWidth <= 768) {
-                document.querySelector('.sidebar').classList.remove('show');
-            }
-        }
-        
-        document.getElementById('searchInput').oninput = e => { appState.searchQuery = e.target.value; appState.currentPage = 1; renderContent(); };
-        document.addEventListener('DOMContentLoaded', () => { loadState(); renderCategories(); renderContent(); });
+            </div>
+        </div>
+    `).join('');
+    html += '</div>';
+    
+    if (totalPages > 1) {
+        html += `<div class="pagination">
+            <button class="page-btn" onclick="changePage(-1)" ${app.page === 1 ? 'disabled' : ''}>上一页</button>
+            <span class="page-info">${app.page}/${totalPages}</span>
+            <button class="page-btn" onclick="changePage(1)" ${app.page >= totalPages ? 'disabled' : ''}>下一页</button>
+        </div>`;
+    }
+    
+    document.getElementById('content').innerHTML = html;
+}
+
+function changePage(d) {
+    const cat = db[app.cat];
+    let words = cat.words;
+    if (app.search) {
+        const q = app.search.toLowerCase();
+        words = words.filter(w => w.word.toLowerCase().includes(q) || w.chinese.toLowerCase().includes(q));
+    }
+    const totalPages = Math.ceil(words.length / app.perPage);
+    app.page = Math.max(1, Math.min(totalPages, app.page + d));
+    renderLearn();
+}
+
+function renderQuizSetup() {
+    const total = Object.values(db).reduce((s, c) => s + c.words.length, 0);
+    document.getElementById('content').innerHTML = `
+        <div class="quiz-setup">
+            <div style="margin-bottom:20px;font-size:18px;font-weight:600">单词测试</div>
+            <label>题目数量</label>
+            <select id="quizCount">
+                <option value="5">5题</option>
+                <option value="10" selected>10题</option>
+                <option value="15">15题</option>
+                <option value="20">20题</option>
+            </select>
+            <label>测试范围</label>
+            <select id="quizScope">
+                <option value="all">全部 (${total}词)</option>
+                <option value="current">当前分类</option>
+            </select>
+            <button class="start-btn" onclick="startQuiz()">开始测试</button>
+        </div>
+    `;
+}
+
+function startQuiz() {
+    const count = parseInt(document.getElementById('quizCount').value);
+    const scope = document.getElementById('quizScope').value;
+    let pool = [];
+    
+    if (scope === 'current') {
+        pool = db[app.cat].words;
+    } else {
+        Object.values(db).forEach(c => pool.push(...c.words));
+    }
+    
+    if (pool.length < 4) {
+        toast('单词数量不足');
+        return;
+    }
+    
+    app.quiz.questions = shuffle([...pool]).slice(0, count);
+    app.quiz.index = 0;
+    app.quiz.correct = 0;
+    renderQuiz();
+}
+
+function renderQuiz() {
+    const q = app.quiz.questions[app.quiz.index];
+    if (!q || app.quiz.index >= app.quiz.questions.length) {
+        renderQuizResult();
+        return;
+    }
+    
+    const all = [];
+    Object.values(db).forEach(c => all.push(...c.words));
+    const opts = shuffle([q, ...shuffle(all.filter(w => w.word !== q.word)).slice(0, 3)]);
+    
+    document.getElementById('content').innerHTML = `
+        <div class="quiz-card">
+            <div class="quiz-word" onclick="speak('${q.word}')">🔊 ${q.word}</div>
+            <div class="quiz-opts">
+                ${opts.map(o => `
+                    <div class="quiz-opt" onclick="checkAnswer(this,'${o.word}','${q.word}')">${o.chinese.split(',')[0]}</div>
+                `).join('')}
+            </div>
+            <div style="margin-top:16px;color:var(--text-sec)">${app.quiz.index + 1}/${app.quiz.questions.length} 正确:${app.quiz.correct}</div>
+        </div>
+    `;
+}
+
+function checkAnswer(el, ans, correct) {
+    document.querySelectorAll('.quiz-opt').forEach(o => o.style.pointerEvents = 'none');
+    if (ans === correct) {
+        el.classList.add('correct');
+        app.quiz.correct++;
+        toast('✅ 正确');
+    } else {
+        el.classList.add('wrong');
+        toast('❌ 错误');
+    }
+    setTimeout(() => {
+        app.quiz.index++;
+        renderQuiz();
+    }, 600);
+}
+
+function renderQuizResult() {
+    const score = app.quiz.questions.length ? Math.round(app.quiz.correct / app.quiz.questions.length * 100) : 0;
+    document.getElementById('content').innerHTML = `
+        <div class="result">
+            <div style="color:var(--text-sec)">测试完成</div>
+            <div class="result-score">${score}%</div>
+            <div class="result-text">${app.quiz.correct} / ${app.quiz.questions.length} 正确</div>
+            <div class="result-btns">
+                <button class="result-btn primary" onclick="renderQuizSetup()">再测一次</button>
+                <button class="result-btn secondary" onclick="render()">返回学习</button>
+            </div>
+        </div>
+    `;
+}
+
+function renderStats() {
+    let total = 0, learned = 0;
+    Object.values(db).forEach(c => {
+        total += c.words.length;
+        learned += c.words.filter(w => app.learned[w.word]).length;
+    });
+    const pct = total ? Math.round(learned / total * 100) : 0;
+    document.getElementById('content').innerHTML = `
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-val">${total}</div>
+                <div class="stat-label">总单词</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val">${learned}</div>
+                <div class="stat-label">已学习</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val">${pct}%</div>
+                <div class="stat-label">完成度</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val">${app.streak}</div>
+                <div class="stat-label">连续天数</div>
+            </div>
+        </div>
+    `;
+}
+
+function render() {
+    renderTags();
+    if (app.view === 'learn') renderLearn();
+    else if (app.view === 'quiz') renderQuizSetup();
+    else if (app.view === 'stats') renderStats();
+}
+
+document.querySelectorAll('.nav-item').forEach(b => {
+    b.onclick = () => {
+        document.querySelectorAll('.nav-item').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        app.view = b.dataset.view;
+        app.page = 1;
+        render();
+    };
+});
+
+document.getElementById('searchInput').oninput = e => {
+    app.search = e.target.value;
+    app.page = 1;
+    renderLearn();
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    updateStreak();
+    save();
+    render();
+});
     </script>
 </body>
 </html>
