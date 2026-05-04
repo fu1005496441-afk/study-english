@@ -80,26 +80,89 @@
         .difficulty-3 { background: rgba(239,68,68,0.2); color: var(--error); }
         select { cursor: pointer; }
         @media (max-width: 768px) { 
-            .main-container { flex-direction: column; } 
-            .sidebar { width: 100%; max-height: none; border-right: none; border-bottom: 1px solid var(--border); display: none; }
+            * { -webkit-tap-highlight-color: transparent; }
+            html, body { overflow-x: hidden; }
+            .header { padding: 0.5rem; }
+            .header-content { flex-wrap: nowrap; justify-content: space-between; }
+            .logo-text { font-size: 1rem !important; display: none; }
+            .logo-icon { width: 32px; height: 32px; font-size: 1rem; }
+            .main-container { display: block; margin-bottom: 60px; }
+            .sidebar { 
+                display: none; 
+                position: fixed; 
+                top: 60px; 
+                left: 0; 
+                right: 0; 
+                bottom: 60px; 
+                width: 100%; 
+                max-height: none; 
+                z-index: 300;
+                background: var(--bg-light);
+                overflow-y: auto;
+                padding: 1rem;
+                border-right: none;
+                border-bottom: none;
+            }
             .sidebar.show { display: block; }
-            .words-grid { grid-template-columns: 1fr; }
-            .header { padding: 0.75rem 1rem; }
-            .header-content { justify-content: center; }
-            .nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg-light); padding: 0.5rem; justify-content: space-around; z-index: 200; border-top: 1px solid var(--border); }
-            .nav-btn { flex: 1; text-align: center; padding: 0.75rem 0.5rem; font-size: 0.75rem; }
-            .content { padding: 1rem; padding-bottom: 5rem; }
-            .word-card { padding: 0.75rem; }
-            .word-english { font-size: 1.1rem; }
-            .word-chinese { font-size: 0.8rem; }
-            .action-btn { width: 40px; height: 40px; }
-            .quiz-option { padding: 1rem; font-size: 1rem; min-height: 60px; }
-            .quiz-section { margin: 0.5rem; padding: 1rem; }
-            .section-title { font-size: 1.25rem; }
-            .control-btn { padding: 0.75rem 1rem; min-height: 48px; font-size: 1rem; }
-            .user-stats { display: none; }
-            .mobile-menu-btn { display: block; }
-            .sidebar-toggle { display: block; position: fixed; top: 1rem; right: 1rem; z-index: 150; }
+            .sidebar .category-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+            .sidebar .category-item { flex: 1 1 auto; min-width: 120px; text-align: center; }
+            .search-box input { padding: 0.5rem 0.75rem 0.5rem 2rem; font-size: 0.875rem; }
+            .words-grid { grid-template-columns: 1fr; gap: 0.5rem; }
+            .content { padding: 0.75rem; }
+            .nav { 
+                position: fixed; 
+                bottom: 0; 
+                left: 0; 
+                right: 0; 
+                background: var(--bg-light); 
+                padding: 0.5rem !important; 
+                justify-content: space-around; 
+                z-index: 200; 
+                border-top: 1px solid var(--border);
+                display: flex !important;
+            }
+            .nav-btn { 
+                flex: 1; 
+                text-align: center; 
+                padding: 0.6rem 0.25rem; 
+                font-size: 0.7rem; 
+                min-width: 0;
+            }
+            .word-card { padding: 0.6rem; border-radius: 8px; }
+            .word-english { font-size: 1rem; }
+            .word-phonetic { font-size: 0.7rem; }
+            .word-chinese { font-size: 0.8rem; margin-bottom: 0.25rem; }
+            .word-actions { gap: 0.25rem; }
+            .action-btn { width: 36px; height: 36px; font-size: 0.8rem; flex-shrink: 0; }
+            .examples-section { display: none; }
+            .word-card.learned .examples-section { display: none; }
+            .word-card[data-expanded="true"] .examples-section { display: block; }
+            .quiz-section { margin: 0.5rem; padding: 1rem; border-radius: 8px; }
+            .quiz-options { gap: 0.5rem; }
+            .quiz-option { padding: 0.8rem; font-size: 0.9rem; min-height: 56px; }
+            .quiz-option.correct { border-width: 3px; }
+            .quiz-option.wrong { border-width: 3px; }
+            .section-title { font-size: 1.1rem; margin-bottom: 0.75rem; }
+            .control-btn { padding: 0.7rem 1rem; min-height: 44px; font-size: 0.9rem; border-radius: 8px; }
+            .user-stats { display: none !important; }
+            .mobile-menu-btn { 
+                display: flex !important; 
+                align-items: center; 
+                padding: 0.4rem 0.75rem; 
+                font-size: 0.8rem;
+            }
+            .pagination { flex-wrap: wrap; gap: 0.5rem; }
+            .pagination .control-btn { padding: 0.5rem 0.75rem; font-size: 0.8rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+            .stat-card { padding: 0.75rem; }
+            .stat-card-value { font-size: 1.25rem; }
+            .stat-card-label { font-size: 0.65rem; }
+            .toast { left: 1rem; right: 1rem; bottom: 5rem; }
+            .progress-section { padding: 0.75rem; margin-bottom: 0.75rem; }
+            .empty-state { padding: 2rem 1rem; }
+            .empty-state-icon { font-size: 2rem; }
+            .difficulty-badge { display: none; }
+            select { font-size: 0.9rem; padding: 0.5rem; }
         }
         @media (min-width: 769px) { .mobile-menu-btn, .sidebar-toggle { display: none; } }
         .sidebar-toggle { position: fixed; top: 1rem; right: 1rem; z-index: 150; }
@@ -108,18 +171,14 @@
 <body>
     <header class="header">
         <div class="header-content">
-            <div class="logo"><div class="logo-icon">🎓</div><span class="logo-text">SpeakEasy</span></div>
-            <nav class="nav">
-                <button class="nav-btn active" data-view="learn">📚 学习</button>
-                <button class="nav-btn" data-view="review">🔄 复习</button>
-                <button class="nav-btn" data-view="quiz">🎮 测试</button>
-                <button class="nav-btn" data-view="stats">📊 统计</button>
-            </nav>
-            <div class="user-stats">
-                <div class="stat-item"><div class="stat-value" id="streakCount">0</div><div class="stat-label">连续天数</div></div>
-                <div class="stat-item"><div class="stat-value" id="todayCount">0</div><div class="stat-label">今日学习</div></div>
-            </div>
+            <div class="logo"><div class="logo-icon">🎓</div><span class="logo-text">英语</span></div>
             <button class="control-btn mobile-menu-btn" onclick="toggleSidebar()">☰ 分类</button>
+            <nav class="nav">
+                <button class="nav-btn active" data-view="learn">学习</button>
+                <button class="nav-btn" data-view="review">复习</button>
+                <button class="nav-btn" data-view="quiz">测试</button>
+                <button class="nav-btn" data-view="stats">统计</button>
+            </nav>
         </div>
     </header>
     <div class="main-container">
